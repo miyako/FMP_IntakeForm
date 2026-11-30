@@ -1,0 +1,27 @@
+# 4D user settings and runtime artifacts
+/Settings/
+**/settings.4DSettings.user
+[Dd]ata/
+*.4db
+*.4DData
+*.4DDataIndex
+*.journal
+*.4dl
+*.4DIndx
+*.4DIndx.*
+*/.4D/*
+*/*.4D/*
+.lock
+.lock~
+# Derived build outputs
+/DerivedData/
+# Provisioned helper binaries (per-skill, per 4dtools)
+/tools/*/
+# FileMaker source file and survey artifacts -- belongs to the upstream author
+/fm/
+/survey/
+# Local reference clones
+/.ref*/
+# macOS noise
+.DS_Store
+/.scratch/

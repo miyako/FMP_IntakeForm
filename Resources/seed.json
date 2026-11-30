@@ -1,0 +1,1105 @@
+{
+ "settings": {
+  "PrimaryKey": "92ECA278-50DF-49C5-890A-3AD26B4887DF",
+  "スタッフ確認コード": null,
+  "MainHTML": "data:text/html,<!DOCTYPE html>\n<html lang='ja'>\n<head>\n    <meta charset='UTF-8'>\n    <meta name='viewport' content='width=device-width, initial-scale=1.0'>\n    <title>問診票</title>\n</head>\n<style>\n    *{margin: 0;font-family:Arial, Helvetica, sans-serif; color:#555;}\n    h1{\n        font-size: 1.5rem;\n        text-align: center;\n        margin-top: 1rem;\n        position:sticky;\n        top:0;\n        background:rgba(255, 255, 255, 0.8);\n        display: flex;\n        justify-content: space-between;\n    }\n    #btn{\n        font-size: 1rem;\n        width:4rem;\n        margin-right: 1rem;\n        height: 2rem;\n        border-radius: 0.5rem;\n        border: 1px solid #ccc;\n        display: grid;\n        place-items:center;\n        cursor: pointer\n    }\n    #btn:hover{\n        background-color:rgba(200,0,200,0.1) ;\n    }\n    h3{\n        font-size: 1rem;\n        background: rgba(200,0,200,0.2);\n        border-radius: 8px;\n        padding:0.5rem;\n        margin-bottom: 1rem;\n    }\n    ul{\n        list-style:none;\n    }\n    li{\n        padding:0.5rem;\n    }\n    label{\n        vertical-align: middle;\n    }\n    input{vertical-align: middle;}\n    input[type=radio]{\n        border: 0px;\n\n        transform:scale(1.5);\n        margin-right:1rem;\n    }\n    input[type=checkbox]{\n        border: 0px;\n        transform:scale(2);\n        margin-right:1rem;\n    }\n    .section{\n        margin:1rem;\n    }\n    textarea{\n        width:90%;\n        height: 3rem;\n        font-size:1.1rem;\n    }\n    footer{\n        height:6rem;\n    }\n</style>\n<body>\n    <h1><span></span><span>__TITLE__</span><div id='btn'>提出</div></h1>\n    <div id='frame'></div>\n    <footer></footer>\n    <script>\nconst thisID = '__THISID__';\nconst data = `__DATA__`;\nconst questions = data.split('^^^^');\nquestions.push('お名前____自由');\nquestions.forEach(q => {\n    const arr = q.split('____');\n    const div = document.createElement('div');\ndiv.dataset.pk = arr[3] || \"name\";\n    div.classList.add('section');\n    frame.appendChild(div);\n    const h3 = document.createElement('h3');\n    h3.textContent = arr[0];\n    div.appendChild(h3);\n    const ul = document.createElement('ul');\n    div.appendChild(ul);\n    if (arr[1] === '自由') {\n        const li = document.createElement('li');\n        ul.appendChild(li);\n        const box = document.createElement('textarea');\n        if(arr[0] === 'お名前'){\n            box.id = 'nameField';\n        }\n        li.appendChild(box);\n    } else {\n        const items = arr[2].split('\\n');\n        items.forEach(text => {\n            const li = document.createElement('li');\n            ul.appendChild(li);\n            const selectableInput = document.createElement('input');\n            selectableInput.type = arr[1] === '一択' ? 'radio' : 'checkbox';\n            li.appendChild(selectableInput);\n            const label = document.createElement('label');\n            label.onclick = function(){\n                if(selectableInput.type === 'radio'){\n                    const inputs = li.parentElement.querySelectorAll('input');\n                    Array.from(inputs).forEach(input=>{\n                        input.checked=false;\n                    });\n                    selectableInput.checked = true;\n                }else{\n                    selectableInput.checked = !selectableInput.checked;\n                }\n            };\n            label.textContent = text;\n            li.appendChild(label);\n        });\n        const radios = ul.querySelectorAll('input[type=radio]');\n        if(radios.length){\n            Array.from(radios).forEach((item, index, arr)=>{\n                item.onclick = (e) => {\n                    arr.forEach(i=>i.checked=false);\n                    e.target.checked = true;\n                }\n            })\n        }\n    }\n});\nbtn.onclick = () => {\n    const sections = document.querySelectorAll('.section');\n    const result = Array.from(sections).reduce((temp, item, index) => {\n        let answer = '';\nconst sectionKey = item.dataset.pk;\n        if(item.querySelector('textarea')){\n            answer = item.querySelector('textarea').value;\n        }else{\n            const lis = item.querySelectorAll('li');\n            Array.from(lis).forEach(item => {\n                if(item.querySelector('input').checked){\n                    answer += item.querySelector('label').textContent + '\\n'\n                }\n            })\n        }\n        const key = item.querySelector('h3').textContent;\n        const prefix = key === \"お名前\" ? \"\" : ( (index + 1) + \". \");\n        /*temp[prefix+ key] = answer;*/\ntemp[sectionKey] = answer.trim().replace(\"\\n\",\", \");\nconsole.log(sectionKey,answer);\n        return temp;\n    }, {});\n    if(result['name']){\n        FileMaker.PerformScript('記入終了',JSON.stringify(result));\n    }else{\n        nameField.focus();\n        nameField.placeholder = 'お名前をご入力ください。(必須)';\n    }\n    \n};\ndocument.body.ondblclick=function(e){\n    if(e.shiftKey){\n        FileMaker.PerformScript(\"ホームに移動\");\n    }\n};\n</script>\n</body>\n</html>\n\n\n"
+ },
+ "forms": [
+  {
+   "PrimaryKey": "7812DE33-82E7-43F8-9D6C-29093B41AEE2",
+   "タイトル": "初診時問診"
+  },
+  {
+   "PrimaryKey": "0DE7260B-00AA-4D02-8A46-F9385180626B",
+   "タイトル": "スタッフ体調管理"
+  },
+  {
+   "PrimaryKey": "FBF438C7-DF90-4EF3-AD58-DF4062B98E4A",
+   "タイトル": "問診2回目"
+  },
+  {
+   "PrimaryKey": "27DF58A3-504D-924E-B1C9-2F2C911D6354",
+   "タイトル": "demo"
+  }
+ ],
+ "questions": [
+  {
+   "PrimaryKey": "2C807C10-6888-45FC-B10E-0E9F74A22F58",
+   "fk問診票": "7812DE33-82E7-43F8-9D6C-29093B41AEE2",
+   "タイプ": "複数",
+   "質問": "どうされましたか？",
+   "選択項目": null,
+   "並び順": null
+  },
+  {
+   "PrimaryKey": "27B6F023-7DA2-4803-B920-8EED45D6915B",
+   "fk問診票": "7812DE33-82E7-43F8-9D6C-29093B41AEE2",
+   "タイプ": "複数",
+   "質問": "いままでに大きな病気をされたことはありますか？",
+   "選択項目": null,
+   "並び順": null
+  },
+  {
+   "PrimaryKey": "41E8E243-2263-42C1-9429-DAB1450677AB",
+   "fk問診票": "7812DE33-82E7-43F8-9D6C-29093B41AEE2",
+   "タイプ": "一択",
+   "質問": "いま飲んでいるくすりがありますか？",
+   "選択項目": null,
+   "並び順": null
+  },
+  {
+   "PrimaryKey": "B30F842A-EE10-4FF5-AE4E-4686FD8DEE24",
+   "fk問診票": "7812DE33-82E7-43F8-9D6C-29093B41AEE2",
+   "タイプ": "自由",
+   "質問": "その薬の名前を教えてください",
+   "選択項目": null,
+   "並び順": null
+  },
+  {
+   "PrimaryKey": "DC1BDB34-AEAB-4347-AB03-770314918CC2",
+   "fk問診票": "7812DE33-82E7-43F8-9D6C-29093B41AEE2",
+   "タイプ": "一択",
+   "質問": "当院は初めてですか？",
+   "選択項目": null,
+   "並び順": null
+  },
+  {
+   "PrimaryKey": "464C49E8-4A1D-429F-8C64-0B9CFA661095",
+   "fk問診票": "7812DE33-82E7-43F8-9D6C-29093B41AEE2",
+   "タイプ": "自由",
+   "質問": "その他ご要望があればおかきください。",
+   "選択項目": null,
+   "並び順": null
+  },
+  {
+   "PrimaryKey": "965115DA-EA20-4A4A-9F3F-BE0A4490262D",
+   "fk問診票": "0DE7260B-00AA-4D02-8A46-F9385180626B",
+   "タイプ": "自由",
+   "質問": "今日の体温は？",
+   "選択項目": null,
+   "並び順": 1
+  },
+  {
+   "PrimaryKey": "BACEB753-82E1-4152-AE21-7FD51B1E9B2C",
+   "fk問診票": "0DE7260B-00AA-4D02-8A46-F9385180626B",
+   "タイプ": "一択",
+   "質問": "せきは出ますか？",
+   "選択項目": null,
+   "並び順": 3
+  },
+  {
+   "PrimaryKey": "70DE6E80-EEDD-4078-8B00-C7866291D14B",
+   "fk問診票": "0DE7260B-00AA-4D02-8A46-F9385180626B",
+   "タイプ": "一択",
+   "質問": "鼻水はでますか?",
+   "選択項目": null,
+   "並び順": 4
+  },
+  {
+   "PrimaryKey": "B9291912-91F1-491E-9FD3-586C12154244",
+   "fk問診票": "0DE7260B-00AA-4D02-8A46-F9385180626B",
+   "タイプ": "一択",
+   "質問": "喉に痛みはありますか?",
+   "選択項目": null,
+   "並び順": 2
+  },
+  {
+   "PrimaryKey": "FF79C764-D9F8-42B0-8BAE-C5C47774874C",
+   "fk問診票": "2C1554FD-3281-4242-8380-76C575F83A27",
+   "タイプ": "一択",
+   "質問": "First Question",
+   "選択項目": null,
+   "並び順": null
+  },
+  {
+   "PrimaryKey": "0EFAD234-27E7-4E96-A1CD-8C4EBC91EBD3",
+   "fk問診票": "1E9D3097-B013-4698-9AE7-BBF6BFC01DCA",
+   "タイプ": "一択",
+   "質問": "AAAAAA",
+   "選択項目": null,
+   "並び順": null
+  },
+  {
+   "PrimaryKey": "70EF7FE5-22A6-4D7F-BDBB-9BD08D5DF44A",
+   "fk問診票": "1E9D3097-B013-4698-9AE7-BBF6BFC01DCA",
+   "タイプ": "複数",
+   "質問": "bbbbbbbb",
+   "選択項目": null,
+   "並び順": null
+  },
+  {
+   "PrimaryKey": "C392B898-5C57-4949-9144-73F9AFA24690",
+   "fk問診票": "1E9D3097-B013-4698-9AE7-BBF6BFC01DCA",
+   "タイプ": "一択",
+   "質問": "cccccc",
+   "選択項目": null,
+   "並び順": null
+  },
+  {
+   "PrimaryKey": "E5186C69-29B0-4529-8F23-E991B15AB4BE",
+   "fk問診票": "54511E1A-CCD8-4A11-BF9B-6392A43B98CE",
+   "タイプ": "複数",
+   "質問": "どうしましたか",
+   "選択項目": null,
+   "並び順": null
+  },
+  {
+   "PrimaryKey": "1EFBFB56-577A-4E99-8908-FA980A57E30D",
+   "fk問診票": "FBF438C7-DF90-4EF3-AD58-DF4062B98E4A",
+   "タイプ": "一択",
+   "質問": "症状の改善はありますか？",
+   "選択項目": null,
+   "並び順": null
+  },
+  {
+   "PrimaryKey": "11632D90-B7D7-462F-8D00-E8EDA8BDDCF0",
+   "fk問診票": "FBF438C7-DF90-4EF3-AD58-DF4062B98E4A",
+   "タイプ": "一択",
+   "質問": "薬の副作用はありますか？",
+   "選択項目": null,
+   "並び順": null
+  },
+  {
+   "PrimaryKey": "F81437ED-144B-4E4D-86E3-5E239BC2DDBC",
+   "fk問診票": "FBF438C7-DF90-4EF3-AD58-DF4062B98E4A",
+   "タイプ": "自由",
+   "質問": "その他何か気になる点があれば入力してください",
+   "選択項目": null,
+   "並び順": null
+  },
+  {
+   "PrimaryKey": "BF7ABCC9-5E8D-9E49-893B-382966766480",
+   "fk問診票": "27DF58A3-504D-924E-B1C9-2F2C911D6354",
+   "タイプ": "一択",
+   "質問": "はじめての質問１",
+   "選択項目": null,
+   "並び順": 1
+  },
+  {
+   "PrimaryKey": "0C55B62C-B269-491C-BD32-334443B08C94",
+   "fk問診票": "27DF58A3-504D-924E-B1C9-2F2C911D6354",
+   "タイプ": "複数",
+   "質問": "６択",
+   "選択項目": null,
+   "並び順": 3
+  },
+  {
+   "PrimaryKey": "92A8ADF5-FAEC-414B-8F12-947054BA2E9A",
+   "fk問診票": "27DF58A3-504D-924E-B1C9-2F2C911D6354",
+   "タイプ": "複数",
+   "質問": "七択",
+   "選択項目": null,
+   "並び順": 2
+  },
+  {
+   "PrimaryKey": "017B21C3-419F-44C6-8729-3DCCB58C3BA2",
+   "fk問診票": "27DF58A3-504D-924E-B1C9-2F2C911D6354",
+   "タイプ": "一択",
+   "質問": "てすと",
+   "選択項目": null,
+   "並び順": 4
+  },
+  {
+   "PrimaryKey": "D259702A-DFF6-9F45-BCF6-92A32685C5E4",
+   "fk問診票": "27DF58A3-504D-924E-B1C9-2F2C911D6354",
+   "タイプ": "一択",
+   "質問": "demo",
+   "選択項目": null,
+   "並び順": null
+  }
+ ],
+ "items": [
+  {
+   "PrimaryKey": "6EF4FA0B-206D-46FC-ADFF-FB0B01B570C7",
+   "項目名": "はい",
+   "fk質問": "41E8E243-2263-42C1-9429-DAB1450677AB"
+  },
+  {
+   "PrimaryKey": "35756F2B-1EB8-4093-9A22-D92640830942",
+   "項目名": "いいえ",
+   "fk質問": "41E8E243-2263-42C1-9429-DAB1450677AB"
+  },
+  {
+   "PrimaryKey": "5CFBBE85-E0D7-4B75-8987-CD0407078DCF",
+   "項目名": "はい",
+   "fk質問": "DC1BDB34-AEAB-4347-AB03-770314918CC2"
+  },
+  {
+   "PrimaryKey": "F9BAEC63-2E65-4B82-98B6-38CD0297FA6E",
+   "項目名": "いいえ",
+   "fk質問": "DC1BDB34-AEAB-4347-AB03-770314918CC2"
+  },
+  {
+   "PrimaryKey": "78A0724E-E218-47FD-BF53-6615ED03CB22",
+   "項目名": "はい",
+   "fk質問": "70DE6E80-EEDD-4078-8B00-C7866291D14B"
+  },
+  {
+   "PrimaryKey": "788FA519-A1AE-4FE6-807E-335CBD8EF998",
+   "項目名": "いいえ",
+   "fk質問": "70DE6E80-EEDD-4078-8B00-C7866291D14B"
+  },
+  {
+   "PrimaryKey": "B97548D5-562D-441A-94BB-0DAB9ECA64ED",
+   "項目名": "はい",
+   "fk質問": "B9291912-91F1-491E-9FD3-586C12154244"
+  },
+  {
+   "PrimaryKey": "2BD67F30-B596-4AC2-B6DB-A7BDC8454428",
+   "項目名": "いいえ",
+   "fk質問": "B9291912-91F1-491E-9FD3-586C12154244"
+  },
+  {
+   "PrimaryKey": "53DDC47A-266E-4DE9-98F9-FD2278E672DD",
+   "項目名": "はい",
+   "fk質問": "BACEB753-82E1-4152-AE21-7FD51B1E9B2C"
+  },
+  {
+   "PrimaryKey": "E39337C4-8954-496D-9FBA-F08FF551EFAD",
+   "項目名": "いいえ",
+   "fk質問": "BACEB753-82E1-4152-AE21-7FD51B1E9B2C"
+  },
+  {
+   "PrimaryKey": "C6CF6008-B726-49D3-9AAB-0FB182DC25F3",
+   "項目名": "脳梗塞",
+   "fk質問": "27B6F023-7DA2-4803-B920-8EED45D6915B"
+  },
+  {
+   "PrimaryKey": "F50B3567-4EEF-40FB-A48F-9C54803A16E7",
+   "項目名": "狭心症",
+   "fk質問": "27B6F023-7DA2-4803-B920-8EED45D6915B"
+  },
+  {
+   "PrimaryKey": "C4973666-DBFF-4540-8AA2-48636CE48C5B",
+   "項目名": "糖尿病",
+   "fk質問": "27B6F023-7DA2-4803-B920-8EED45D6915B"
+  },
+  {
+   "PrimaryKey": "2C839517-C63F-4830-812F-33A406BA138B",
+   "項目名": "高血圧",
+   "fk質問": "27B6F023-7DA2-4803-B920-8EED45D6915B"
+  },
+  {
+   "PrimaryKey": "5ED4E588-A843-44EA-B74A-4725926CB1A5",
+   "項目名": "透析",
+   "fk質問": "27B6F023-7DA2-4803-B920-8EED45D6915B"
+  },
+  {
+   "PrimaryKey": "E84CF31F-5FEF-4EEF-A9AA-3AFC43EB4EA1",
+   "項目名": "その他",
+   "fk質問": "27B6F023-7DA2-4803-B920-8EED45D6915B"
+  },
+  {
+   "PrimaryKey": "716AB157-410C-46FC-9D1D-B802BB14CA2F",
+   "項目名": "Aaa",
+   "fk質問": "FF79C764-D9F8-42B0-8BAE-C5C47774874C"
+  },
+  {
+   "PrimaryKey": "FE848750-49E3-4108-A0D1-1834860495B9",
+   "項目名": "Bbb",
+   "fk質問": "FF79C764-D9F8-42B0-8BAE-C5C47774874C"
+  },
+  {
+   "PrimaryKey": "46A194DF-1D93-4F74-9F33-90C475411B6B",
+   "項目名": "Ccc",
+   "fk質問": "FF79C764-D9F8-42B0-8BAE-C5C47774874C"
+  },
+  {
+   "PrimaryKey": "8E8A0F10-26A2-4613-981A-65D420EA4D9B",
+   "項目名": "Ascx",
+   "fk質問": "70EF7FE5-22A6-4D7F-BDBB-9BD08D5DF44A"
+  },
+  {
+   "PrimaryKey": "A2010816-6F5E-49A8-BFD8-9A7B089A8C25",
+   "項目名": "Doc d",
+   "fk質問": "70EF7FE5-22A6-4D7F-BDBB-9BD08D5DF44A"
+  },
+  {
+   "PrimaryKey": "84CAE870-124F-4469-AD8F-A3CBE0DFC2C9",
+   "項目名": "Dddsw",
+   "fk質問": "70EF7FE5-22A6-4D7F-BDBB-9BD08D5DF44A"
+  },
+  {
+   "PrimaryKey": "F16FED7F-02F1-4D27-B375-5424467B67EB",
+   "項目名": "Aaaa",
+   "fk質問": "C392B898-5C57-4949-9144-73F9AFA24690"
+  },
+  {
+   "PrimaryKey": "76A600CB-5FF3-483D-9473-55219FBF734C",
+   "項目名": "Bbbbb",
+   "fk質問": "C392B898-5C57-4949-9144-73F9AFA24690"
+  },
+  {
+   "PrimaryKey": "AF26419C-553A-421C-A0AD-D475781BA6A6",
+   "項目名": "Cccc",
+   "fk質問": "C392B898-5C57-4949-9144-73F9AFA24690"
+  },
+  {
+   "PrimaryKey": "9E685C74-A117-4733-84AD-9C0CCFA14510",
+   "項目名": "痛い",
+   "fk質問": "2C807C10-6888-45FC-B10E-0E9F74A22F58"
+  },
+  {
+   "PrimaryKey": "062EB327-459B-4188-AE63-61EE162F6865",
+   "項目名": "腫れた",
+   "fk質問": "2C807C10-6888-45FC-B10E-0E9F74A22F58"
+  },
+  {
+   "PrimaryKey": "54EB74C8-99A5-44F8-8F9B-92D00FB13679",
+   "項目名": "だるい",
+   "fk質問": "2C807C10-6888-45FC-B10E-0E9F74A22F58"
+  },
+  {
+   "PrimaryKey": "E43812CF-33D2-43BF-89BA-EA1CEB66329A",
+   "項目名": "熱がある",
+   "fk質問": "2C807C10-6888-45FC-B10E-0E9F74A22F58"
+  },
+  {
+   "PrimaryKey": "EC06F20D-32AD-4AEB-BF99-8EDC677A53A9",
+   "項目名": "鼻水が出る",
+   "fk質問": "2C807C10-6888-45FC-B10E-0E9F74A22F58"
+  },
+  {
+   "PrimaryKey": "39CA2987-CDA4-4D77-99AD-7357FF134A25",
+   "項目名": "その他",
+   "fk質問": "2C807C10-6888-45FC-B10E-0E9F74A22F58"
+  },
+  {
+   "PrimaryKey": "683D884B-9F0C-4A8A-BEDC-181FF3FED1BF",
+   "項目名": "11111",
+   "fk質問": "0EFAD234-27E7-4E96-A1CD-8C4EBC91EBD3"
+  },
+  {
+   "PrimaryKey": "6CFDB667-ED4A-4329-88C2-D5F97011F9EF",
+   "項目名": "222",
+   "fk質問": "0EFAD234-27E7-4E96-A1CD-8C4EBC91EBD3"
+  },
+  {
+   "PrimaryKey": "B8909EC7-A42A-4BC4-A674-816E71A1B873",
+   "項目名": "333",
+   "fk質問": "0EFAD234-27E7-4E96-A1CD-8C4EBC91EBD3"
+  },
+  {
+   "PrimaryKey": "9A906BEA-C7FF-454B-8C73-E37DBCCCCE13",
+   "項目名": "4444",
+   "fk質問": "0EFAD234-27E7-4E96-A1CD-8C4EBC91EBD3"
+  },
+  {
+   "PrimaryKey": "2902E9FF-226F-4088-90A2-97F2AC4A88EE",
+   "項目名": "いたい",
+   "fk質問": "E5186C69-29B0-4529-8F23-E991B15AB4BE"
+  },
+  {
+   "PrimaryKey": "A1B4B5DA-EAE9-4743-A080-5B3AEBF9784E",
+   "項目名": "はれた",
+   "fk質問": "E5186C69-29B0-4529-8F23-E991B15AB4BE"
+  },
+  {
+   "PrimaryKey": "E585C3CA-DD46-4375-8D13-C73BDA0007E3",
+   "項目名": "だるい",
+   "fk質問": "E5186C69-29B0-4529-8F23-E991B15AB4BE"
+  },
+  {
+   "PrimaryKey": "33F9AFCB-7FA7-4EE5-A181-7D7BB1C74F74",
+   "項目名": "ある",
+   "fk質問": "1EFBFB56-577A-4E99-8908-FA980A57E30D"
+  },
+  {
+   "PrimaryKey": "351E021A-E485-42F4-978F-C65AB4A0020E",
+   "項目名": "ない",
+   "fk質問": "1EFBFB56-577A-4E99-8908-FA980A57E30D"
+  },
+  {
+   "PrimaryKey": "0D51CC7E-032D-4490-AB2C-994E75083FF6",
+   "項目名": "ある",
+   "fk質問": "11632D90-B7D7-462F-8D00-E8EDA8BDDCF0"
+  },
+  {
+   "PrimaryKey": "A65DF187-E00D-4A3C-BE01-3AA7C4A8A7C6",
+   "項目名": "ない",
+   "fk質問": "11632D90-B7D7-462F-8D00-E8EDA8BDDCF0"
+  },
+  {
+   "PrimaryKey": "FA801F3C-41FD-4CD7-90B5-49B53CC9D8BA",
+   "項目名": "はい",
+   "fk質問": "2C93F2E7-42A1-46B8-9D46-FE99054E0F26"
+  },
+  {
+   "PrimaryKey": "E540443D-EF0B-400B-BA13-81DD0370E7A6",
+   "項目名": "いいえ",
+   "fk質問": "2C93F2E7-42A1-46B8-9D46-FE99054E0F26"
+  },
+  {
+   "PrimaryKey": "464123D0-9C6D-4965-98F9-97B942F9B4A7",
+   "項目名": null,
+   "fk質問": null
+  },
+  {
+   "PrimaryKey": "66395440-290A-41FE-B1CB-4C7D636E2990",
+   "項目名": "はい",
+   "fk質問": "5B8DB6CB-26DA-4E63-8592-212F8588A459"
+  },
+  {
+   "PrimaryKey": "557DBC1D-4D6B-4BC0-95DF-FE992DBC50B0",
+   "項目名": "いいえ",
+   "fk質問": "5B8DB6CB-26DA-4E63-8592-212F8588A459"
+  },
+  {
+   "PrimaryKey": "0175D758-157C-4E41-A772-5AF4A0D7722C",
+   "項目名": "1",
+   "fk質問": "92A8ADF5-FAEC-414B-8F12-947054BA2E9A"
+  },
+  {
+   "PrimaryKey": "41686255-F1C1-4E09-9125-C9C6C3C013C9",
+   "項目名": "2",
+   "fk質問": "92A8ADF5-FAEC-414B-8F12-947054BA2E9A"
+  },
+  {
+   "PrimaryKey": "3E2F9A3E-59B5-435F-B0F8-FB44064D80BB",
+   "項目名": "3",
+   "fk質問": "92A8ADF5-FAEC-414B-8F12-947054BA2E9A"
+  },
+  {
+   "PrimaryKey": "57922425-2B5E-49B9-9C3E-01BC167E50EF",
+   "項目名": "4",
+   "fk質問": "92A8ADF5-FAEC-414B-8F12-947054BA2E9A"
+  },
+  {
+   "PrimaryKey": "4078EF0F-5BB8-451C-8908-7C3A0ACE160C",
+   "項目名": "5",
+   "fk質問": "92A8ADF5-FAEC-414B-8F12-947054BA2E9A"
+  },
+  {
+   "PrimaryKey": "D141DC6E-2613-4C29-9B5D-28F02E5D7D68",
+   "項目名": "6",
+   "fk質問": "92A8ADF5-FAEC-414B-8F12-947054BA2E9A"
+  },
+  {
+   "PrimaryKey": "B322D380-2CEA-4B32-A50C-722C7C492313",
+   "項目名": "7",
+   "fk質問": "92A8ADF5-FAEC-414B-8F12-947054BA2E9A"
+  },
+  {
+   "PrimaryKey": "BA558677-2C54-401F-93E8-0D65DAF583A2",
+   "項目名": "AAA",
+   "fk質問": "0C55B62C-B269-491C-BD32-334443B08C94"
+  },
+  {
+   "PrimaryKey": "95005C28-264F-4FB9-AE7D-6F65B3BD2A94",
+   "項目名": "BBB",
+   "fk質問": "0C55B62C-B269-491C-BD32-334443B08C94"
+  },
+  {
+   "PrimaryKey": "DF1DE4EC-140E-42B4-BC98-7065E726185F",
+   "項目名": "CCC",
+   "fk質問": "0C55B62C-B269-491C-BD32-334443B08C94"
+  },
+  {
+   "PrimaryKey": "15A69F64-EE38-4C12-BF8D-629883305C9B",
+   "項目名": "DDD",
+   "fk質問": "0C55B62C-B269-491C-BD32-334443B08C94"
+  },
+  {
+   "PrimaryKey": "47F6CAAF-C22F-4B3C-AF84-C679FBCCB6FE",
+   "項目名": "EEE",
+   "fk質問": "0C55B62C-B269-491C-BD32-334443B08C94"
+  },
+  {
+   "PrimaryKey": "49F4DAE5-8AF6-4967-9FC5-2BA0DD7D3779",
+   "項目名": "FFf",
+   "fk質問": "0C55B62C-B269-491C-BD32-334443B08C94"
+  },
+  {
+   "PrimaryKey": "59777525-A7FF-4F7B-8D95-22022FC74634",
+   "項目名": "yes",
+   "fk質問": "BF7ABCC9-5E8D-9E49-893B-382966766480"
+  },
+  {
+   "PrimaryKey": "88D5B6C4-B823-40E9-A6B6-BB05285E134A",
+   "項目名": "no",
+   "fk質問": "BF7ABCC9-5E8D-9E49-893B-382966766480"
+  },
+  {
+   "PrimaryKey": "13F56F3B-75D7-49DD-9AD2-411D04552917",
+   "項目名": "Hai",
+   "fk質問": "BF7ABCC9-5E8D-9E49-893B-382966766480"
+  },
+  {
+   "PrimaryKey": "B8C2571B-813E-48BB-9C26-EB55903C98EF",
+   "項目名": "Iie",
+   "fk質問": "BF7ABCC9-5E8D-9E49-893B-382966766480"
+  },
+  {
+   "PrimaryKey": "AA25972B-DC7A-4E1D-BAF9-17AD1BC7973D",
+   "項目名": "Ok",
+   "fk質問": "BF7ABCC9-5E8D-9E49-893B-382966766480"
+  },
+  {
+   "PrimaryKey": "DDFEC0BC-586F-452C-9D29-F0ABA774DB11",
+   "項目名": "NO",
+   "fk質問": "BF7ABCC9-5E8D-9E49-893B-382966766480"
+  },
+  {
+   "PrimaryKey": "EBB7DE11-CE38-412E-9A11-AC4F3BA32E41",
+   "項目名": "YES",
+   "fk質問": "BF7ABCC9-5E8D-9E49-893B-382966766480"
+  },
+  {
+   "PrimaryKey": "A497871B-393F-41A7-812A-FD009DC598B0",
+   "項目名": "愛青",
+   "fk質問": "017B21C3-419F-44C6-8729-3DCCB58C3BA2"
+  },
+  {
+   "PrimaryKey": "C3A239F0-B049-460D-BF54-E07112AE94A4",
+   "項目名": "山川",
+   "fk質問": "017B21C3-419F-44C6-8729-3DCCB58C3BA2"
+  },
+  {
+   "PrimaryKey": "0636D7F5-4D6C-4835-B6E5-0EE27230184C",
+   "項目名": "海空",
+   "fk質問": "017B21C3-419F-44C6-8729-3DCCB58C3BA2"
+  },
+  {
+   "PrimaryKey": "4932E70F-AFF7-4D46-B40C-C5682F2BAD27",
+   "項目名": "Aaa",
+   "fk質問": "017B21C3-419F-44C6-8729-3DCCB58C3BA2"
+  },
+  {
+   "PrimaryKey": "92A3CA4F-2B88-4F61-BBC6-6EA73F5731B1",
+   "項目名": "Bbb",
+   "fk質問": "017B21C3-419F-44C6-8729-3DCCB58C3BA2"
+  },
+  {
+   "PrimaryKey": "BB62134B-A8A3-7D45-9E07-3A10920B2843",
+   "項目名": "YES",
+   "fk質問": "D259702A-DFF6-9F45-BCF6-92A32685C5E4"
+  },
+  {
+   "PrimaryKey": "B32C831D-8842-A44B-84E1-990EB20E15EB",
+   "項目名": "NO",
+   "fk質問": "D259702A-DFF6-9F45-BCF6-92A32685C5E4"
+  }
+ ],
+ "results": [
+  {
+   "PrimaryKey": "2D66D4D3-821F-44CC-9A20-02A101A53976",
+   "名前": "野田",
+   "患者ID": null,
+   "fk問診票": "7812DE33-82E7-43F8-9D6C-29093B41AEE2",
+   "fk質問": null
+  },
+  {
+   "PrimaryKey": "08A6AF82-F82F-41AE-827A-73C542D5E2A1",
+   "名前": "野田修",
+   "患者ID": null,
+   "fk問診票": "FBF438C7-DF90-4EF3-AD58-DF4062B98E4A",
+   "fk質問": null
+  },
+  {
+   "PrimaryKey": "7C05EDE1-8BC9-423F-830D-B195810F1F42",
+   "名前": "野田修",
+   "患者ID": null,
+   "fk問診票": "0DE7260B-00AA-4D02-8A46-F9385180626B",
+   "fk質問": null
+  },
+  {
+   "PrimaryKey": "64DC52F9-52C4-4D3A-9130-7F413CA1BE18",
+   "名前": "山田太郎",
+   "患者ID": null,
+   "fk問診票": "7812DE33-82E7-43F8-9D6C-29093B41AEE2",
+   "fk質問": null
+  },
+  {
+   "PrimaryKey": "543A0EE7-629B-45C2-B3BC-27BE9944EF39",
+   "名前": "山田花子",
+   "患者ID": null,
+   "fk問診票": "7812DE33-82E7-43F8-9D6C-29093B41AEE2",
+   "fk質問": null
+  }
+ ],
+ "answers": [
+  {
+   "PrimaryKey": "DC8E3824-D23D-44B1-B8DB-6258C2308B23",
+   "回答": "脳梗塞,狭心症,",
+   "fk結果": "BDD4BF38-AC55-4EAD-A734-071E254C2ACE",
+   "fk質問": "27B6F023-7DA2-4803-B920-8EED45D6915B",
+   "質問作成スタンプ": null
+  },
+  {
+   "PrimaryKey": "EA92AFB8-31A1-47BB-A7A3-2D35808893B1",
+   "回答": "痛い,腫れた,",
+   "fk結果": "BDD4BF38-AC55-4EAD-A734-071E254C2ACE",
+   "fk質問": "2C807C10-6888-45FC-B10E-0E9F74A22F58",
+   "質問作成スタンプ": null
+  },
+  {
+   "PrimaryKey": "7334063C-B879-43D9-A2BA-B1C0039F47F8",
+   "回答": "はい,",
+   "fk結果": "BDD4BF38-AC55-4EAD-A734-071E254C2ACE",
+   "fk質問": "41E8E243-2263-42C1-9429-DAB1450677AB",
+   "質問作成スタンプ": null
+  },
+  {
+   "PrimaryKey": "7800EBDB-A788-447F-8287-BA635A7D3BD5",
+   "回答": "ああああ",
+   "fk結果": "BDD4BF38-AC55-4EAD-A734-071E254C2ACE",
+   "fk質問": "464C49E8-4A1D-429F-8C64-0B9CFA661095",
+   "質問作成スタンプ": null
+  },
+  {
+   "PrimaryKey": "643DDDFD-B246-419C-8804-B743981CC01E",
+   "回答": "ろき",
+   "fk結果": "BDD4BF38-AC55-4EAD-A734-071E254C2ACE",
+   "fk質問": "B30F842A-EE10-4FF5-AE4E-4686FD8DEE24",
+   "質問作成スタンプ": null
+  },
+  {
+   "PrimaryKey": "DB59C268-2E55-49EB-9D82-315625C6DA43",
+   "回答": "はい,",
+   "fk結果": "BDD4BF38-AC55-4EAD-A734-071E254C2ACE",
+   "fk質問": "DC1BDB34-AEAB-4347-AB03-770314918CC2",
+   "質問作成スタンプ": null
+  },
+  {
+   "PrimaryKey": "7B00118F-0ED9-4DFF-BDCD-1B0742C26B46",
+   "回答": "狭心症,糖尿病,",
+   "fk結果": null,
+   "fk質問": "27B6F023-7DA2-4803-B920-8EED45D6915B",
+   "質問作成スタンプ": null
+  },
+  {
+   "PrimaryKey": "299B7544-0786-41A4-98C1-45B867174068",
+   "回答": "熱がある,鼻水が出る,",
+   "fk結果": null,
+   "fk質問": "2C807C10-6888-45FC-B10E-0E9F74A22F58",
+   "質問作成スタンプ": null
+  },
+  {
+   "PrimaryKey": "EE5F44C5-2480-41C3-9D8C-C288C26AFAE0",
+   "回答": "はい,",
+   "fk結果": null,
+   "fk質問": "41E8E243-2263-42C1-9429-DAB1450677AB",
+   "質問作成スタンプ": null
+  },
+  {
+   "PrimaryKey": "2ED419C9-55DE-4404-8B55-1C217C7C8DFA",
+   "回答": "なし",
+   "fk結果": null,
+   "fk質問": "464C49E8-4A1D-429F-8C64-0B9CFA661095",
+   "質問作成スタンプ": null
+  },
+  {
+   "PrimaryKey": "50F3060F-E623-4692-9897-69BDB15CB3FD",
+   "回答": "ロキソニン",
+   "fk結果": null,
+   "fk質問": "B30F842A-EE10-4FF5-AE4E-4686FD8DEE24",
+   "質問作成スタンプ": null
+  },
+  {
+   "PrimaryKey": "1F508F34-35C4-4DF7-97BD-24B0404550AC",
+   "回答": "いいえ,",
+   "fk結果": null,
+   "fk質問": "DC1BDB34-AEAB-4347-AB03-770314918CC2",
+   "質問作成スタンプ": null
+  },
+  {
+   "PrimaryKey": "5ECDAEEB-A6FA-473A-87F9-240982CFD154",
+   "回答": "脳梗塞, 狭心症",
+   "fk結果": "5F921C4E-A5D7-4FC0-8ADA-FEB5AA87A4B3",
+   "fk質問": "27B6F023-7DA2-4803-B920-8EED45D6915B",
+   "質問作成スタンプ": null
+  },
+  {
+   "PrimaryKey": "13A1A00C-B817-4C9A-9AF4-BA01DB507E90",
+   "回答": "痛い, 腫れた",
+   "fk結果": "5F921C4E-A5D7-4FC0-8ADA-FEB5AA87A4B3",
+   "fk質問": "2C807C10-6888-45FC-B10E-0E9F74A22F58",
+   "質問作成スタンプ": null
+  },
+  {
+   "PrimaryKey": "86F9C462-FCF1-4517-B7B1-7A9DD3362861",
+   "回答": "はい",
+   "fk結果": "5F921C4E-A5D7-4FC0-8ADA-FEB5AA87A4B3",
+   "fk質問": "41E8E243-2263-42C1-9429-DAB1450677AB",
+   "質問作成スタンプ": null
+  },
+  {
+   "PrimaryKey": "A2F72F06-EBA7-4D55-AB03-2303D16C66DD",
+   "回答": "ここここ",
+   "fk結果": "5F921C4E-A5D7-4FC0-8ADA-FEB5AA87A4B3",
+   "fk質問": "464C49E8-4A1D-429F-8C64-0B9CFA661095",
+   "質問作成スタンプ": null
+  },
+  {
+   "PrimaryKey": "245658A2-472A-4442-8C1A-C361A948F476",
+   "回答": "じじじj",
+   "fk結果": "5F921C4E-A5D7-4FC0-8ADA-FEB5AA87A4B3",
+   "fk質問": "B30F842A-EE10-4FF5-AE4E-4686FD8DEE24",
+   "質問作成スタンプ": null
+  },
+  {
+   "PrimaryKey": "FA539B80-8C9C-4260-9670-AC72827D669B",
+   "回答": "いいえ",
+   "fk結果": "5F921C4E-A5D7-4FC0-8ADA-FEB5AA87A4B3",
+   "fk質問": "DC1BDB34-AEAB-4347-AB03-770314918CC2",
+   "質問作成スタンプ": null
+  },
+  {
+   "PrimaryKey": "3F379EC2-95AE-4B34-8FF9-289E91AF4934",
+   "回答": "糖尿病, 高血圧",
+   "fk結果": "4965778B-DE90-4D48-BBB4-DCFBB8E819FA",
+   "fk質問": "27B6F023-7DA2-4803-B920-8EED45D6915B",
+   "質問作成スタンプ": null
+  },
+  {
+   "PrimaryKey": "D4A1FD6D-95AF-410E-8801-ACCBC99626F2",
+   "回答": "だるい, 熱がある",
+   "fk結果": "4965778B-DE90-4D48-BBB4-DCFBB8E819FA",
+   "fk質問": "2C807C10-6888-45FC-B10E-0E9F74A22F58",
+   "質問作成スタンプ": null
+  },
+  {
+   "PrimaryKey": "3E4666E9-BDD1-46AB-A1C8-7374B071A531",
+   "回答": "いいえ",
+   "fk結果": "4965778B-DE90-4D48-BBB4-DCFBB8E819FA",
+   "fk質問": "41E8E243-2263-42C1-9429-DAB1450677AB",
+   "質問作成スタンプ": null
+  },
+  {
+   "PrimaryKey": "17507EBB-31D4-446C-BC44-7CCB5BB486E5",
+   "回答": "なし",
+   "fk結果": "4965778B-DE90-4D48-BBB4-DCFBB8E819FA",
+   "fk質問": "464C49E8-4A1D-429F-8C64-0B9CFA661095",
+   "質問作成スタンプ": null
+  },
+  {
+   "PrimaryKey": "885E0E40-E9B7-47C9-A8B7-A5567904FF5D",
+   "回答": "さわしりん",
+   "fk結果": "4965778B-DE90-4D48-BBB4-DCFBB8E819FA",
+   "fk質問": "B30F842A-EE10-4FF5-AE4E-4686FD8DEE24",
+   "質問作成スタンプ": null
+  },
+  {
+   "PrimaryKey": "7F47D16F-0B66-4FFB-95C9-F62A938C4D76",
+   "回答": "いいえ",
+   "fk結果": "4965778B-DE90-4D48-BBB4-DCFBB8E819FA",
+   "fk質問": "DC1BDB34-AEAB-4347-AB03-770314918CC2",
+   "質問作成スタンプ": null
+  },
+  {
+   "PrimaryKey": "9EFD0DDD-B809-4BD2-ABEB-EB25B5E22B5C",
+   "回答": "透析",
+   "fk結果": "157CFEC2-E5E0-4A51-B2C5-C2D0286817DE",
+   "fk質問": "27B6F023-7DA2-4803-B920-8EED45D6915B",
+   "質問作成スタンプ": null
+  },
+  {
+   "PrimaryKey": "DF471FD5-38C4-4C85-AA41-8B559A9B4A8E",
+   "回答": "だるい, 鼻水が出る",
+   "fk結果": "157CFEC2-E5E0-4A51-B2C5-C2D0286817DE",
+   "fk質問": "2C807C10-6888-45FC-B10E-0E9F74A22F58",
+   "質問作成スタンプ": null
+  },
+  {
+   "PrimaryKey": "ED8BA628-DEAE-40E5-B5B5-AE32502A2F27",
+   "回答": "いいえ",
+   "fk結果": "157CFEC2-E5E0-4A51-B2C5-C2D0286817DE",
+   "fk質問": "41E8E243-2263-42C1-9429-DAB1450677AB",
+   "質問作成スタンプ": null
+  },
+  {
+   "PrimaryKey": "90E0A072-7FC2-4D14-A889-B2A7E5D46817",
+   "回答": "ももも",
+   "fk結果": "157CFEC2-E5E0-4A51-B2C5-C2D0286817DE",
+   "fk質問": "464C49E8-4A1D-429F-8C64-0B9CFA661095",
+   "質問作成スタンプ": null
+  },
+  {
+   "PrimaryKey": "200EDC78-267C-444D-8FFD-49D4D3639751",
+   "回答": null,
+   "fk結果": "157CFEC2-E5E0-4A51-B2C5-C2D0286817DE",
+   "fk質問": "B30F842A-EE10-4FF5-AE4E-4686FD8DEE24",
+   "質問作成スタンプ": null
+  },
+  {
+   "PrimaryKey": "A161639E-481E-4932-A0DB-7039D1B77F68",
+   "回答": "はい",
+   "fk結果": "157CFEC2-E5E0-4A51-B2C5-C2D0286817DE",
+   "fk質問": "DC1BDB34-AEAB-4347-AB03-770314918CC2",
+   "質問作成スタンプ": null
+  },
+  {
+   "PrimaryKey": "377A963D-03B9-4987-A2B4-3196BA7C2678",
+   "回答": "脳梗塞, 透析",
+   "fk結果": "75266FD7-E2D1-4648-8522-72358428EE51",
+   "fk質問": "27B6F023-7DA2-4803-B920-8EED45D6915B",
+   "質問作成スタンプ": null
+  },
+  {
+   "PrimaryKey": "437D2CF7-3EF7-4CF0-9DBD-33AEE7A8ABDB",
+   "回答": "痛い, 腫れた",
+   "fk結果": "75266FD7-E2D1-4648-8522-72358428EE51",
+   "fk質問": "2C807C10-6888-45FC-B10E-0E9F74A22F58",
+   "質問作成スタンプ": null
+  },
+  {
+   "PrimaryKey": "96535B31-BEAA-4ECE-8159-1C5571C7F3F7",
+   "回答": "はい",
+   "fk結果": "75266FD7-E2D1-4648-8522-72358428EE51",
+   "fk質問": "41E8E243-2263-42C1-9429-DAB1450677AB",
+   "質問作成スタンプ": null
+  },
+  {
+   "PrimaryKey": "C79C49C3-AFD3-471B-ABF6-7888B7135E3B",
+   "回答": "なし",
+   "fk結果": "75266FD7-E2D1-4648-8522-72358428EE51",
+   "fk質問": "464C49E8-4A1D-429F-8C64-0B9CFA661095",
+   "質問作成スタンプ": null
+  },
+  {
+   "PrimaryKey": "B74B89FC-2704-465B-9702-DA2880A8A66C",
+   "回答": "ロキソニン",
+   "fk結果": "75266FD7-E2D1-4648-8522-72358428EE51",
+   "fk質問": "B30F842A-EE10-4FF5-AE4E-4686FD8DEE24",
+   "質問作成スタンプ": null
+  },
+  {
+   "PrimaryKey": "5E735DF9-FFA0-4F0E-B681-343B64676A87",
+   "回答": "はい",
+   "fk結果": "75266FD7-E2D1-4648-8522-72358428EE51",
+   "fk質問": "DC1BDB34-AEAB-4347-AB03-770314918CC2",
+   "質問作成スタンプ": null
+  },
+  {
+   "PrimaryKey": "69AE3E6D-A999-4075-86F4-D8D79A726F1D",
+   "回答": "高血圧, 透析",
+   "fk結果": "2D66D4D3-821F-44CC-9A20-02A101A53976",
+   "fk質問": "27B6F023-7DA2-4803-B920-8EED45D6915B",
+   "質問作成スタンプ": null
+  },
+  {
+   "PrimaryKey": "A0F9644D-A307-412F-B5F1-C24D66DE33E8",
+   "回答": "痛い, だるい",
+   "fk結果": "2D66D4D3-821F-44CC-9A20-02A101A53976",
+   "fk質問": "2C807C10-6888-45FC-B10E-0E9F74A22F58",
+   "質問作成スタンプ": null
+  },
+  {
+   "PrimaryKey": "89BEC4F6-6EBB-4346-8F49-A9389F3DD38F",
+   "回答": "いいえ",
+   "fk結果": "2D66D4D3-821F-44CC-9A20-02A101A53976",
+   "fk質問": "41E8E243-2263-42C1-9429-DAB1450677AB",
+   "質問作成スタンプ": null
+  },
+  {
+   "PrimaryKey": "243E5A12-7232-4784-9CD2-91B5916E4F31",
+   "回答": null,
+   "fk結果": "2D66D4D3-821F-44CC-9A20-02A101A53976",
+   "fk質問": "464C49E8-4A1D-429F-8C64-0B9CFA661095",
+   "質問作成スタンプ": null
+  },
+  {
+   "PrimaryKey": "EC9201EF-966E-4509-9091-D6748AD995E2",
+   "回答": null,
+   "fk結果": "2D66D4D3-821F-44CC-9A20-02A101A53976",
+   "fk質問": "B30F842A-EE10-4FF5-AE4E-4686FD8DEE24",
+   "質問作成スタンプ": null
+  },
+  {
+   "PrimaryKey": "13329306-EB3C-4164-B32E-167EDDB2B1F4",
+   "回答": "はい",
+   "fk結果": "2D66D4D3-821F-44CC-9A20-02A101A53976",
+   "fk質問": "DC1BDB34-AEAB-4347-AB03-770314918CC2",
+   "質問作成スタンプ": null
+  },
+  {
+   "PrimaryKey": "F81ACF77-5F67-4FAB-955F-77C540589D77",
+   "回答": "ない",
+   "fk結果": "08A6AF82-F82F-41AE-827A-73C542D5E2A1",
+   "fk質問": "11632D90-B7D7-462F-8D00-E8EDA8BDDCF0",
+   "質問作成スタンプ": null
+  },
+  {
+   "PrimaryKey": "7D252796-149C-4DF5-AF7C-D5FAC20ADFD5",
+   "回答": "ある",
+   "fk結果": "08A6AF82-F82F-41AE-827A-73C542D5E2A1",
+   "fk質問": "1EFBFB56-577A-4E99-8908-FA980A57E30D",
+   "質問作成スタンプ": null
+  },
+  {
+   "PrimaryKey": "26AE3B78-8FAB-491B-84FC-FAF2C4030830",
+   "回答": "なし",
+   "fk結果": "08A6AF82-F82F-41AE-827A-73C542D5E2A1",
+   "fk質問": "F81437ED-144B-4E4D-86E3-5E239BC2DDBC",
+   "質問作成スタンプ": null
+  },
+  {
+   "PrimaryKey": "23DC5C68-2D5D-4071-BA29-6C901FCCA3E0",
+   "回答": "いいえ",
+   "fk結果": "7C05EDE1-8BC9-423F-830D-B195810F1F42",
+   "fk質問": "70DE6E80-EEDD-4078-8B00-C7866291D14B",
+   "質問作成スタンプ": null
+  },
+  {
+   "PrimaryKey": "792FF6CA-FDB1-499F-BEB0-FECE9996A0AC",
+   "回答": "36.5",
+   "fk結果": "7C05EDE1-8BC9-423F-830D-B195810F1F42",
+   "fk質問": "965115DA-EA20-4A4A-9F3F-BE0A4490262D",
+   "質問作成スタンプ": null
+  },
+  {
+   "PrimaryKey": "F49E8A73-6CE0-42E9-9C18-401BAC4FB3A5",
+   "回答": "いいえ",
+   "fk結果": "7C05EDE1-8BC9-423F-830D-B195810F1F42",
+   "fk質問": "B9291912-91F1-491E-9FD3-586C12154244",
+   "質問作成スタンプ": null
+  },
+  {
+   "PrimaryKey": "0BB4CDFC-EAC5-4239-9FB5-B267BDC0DD98",
+   "回答": "いいえ",
+   "fk結果": "7C05EDE1-8BC9-423F-830D-B195810F1F42",
+   "fk質問": "BACEB753-82E1-4152-AE21-7FD51B1E9B2C",
+   "質問作成スタンプ": null
+  },
+  {
+   "PrimaryKey": "6A84DC4E-B3C0-4E5C-9A38-94BE8489A2D0",
+   "回答": "狭心症, 高血圧",
+   "fk結果": "64DC52F9-52C4-4D3A-9130-7F413CA1BE18",
+   "fk質問": "27B6F023-7DA2-4803-B920-8EED45D6915B",
+   "質問作成スタンプ": null
+  },
+  {
+   "PrimaryKey": "18ECA2B1-E817-4C5E-8AAD-4ABC176679B9",
+   "回答": "痛い, 腫れた",
+   "fk結果": "64DC52F9-52C4-4D3A-9130-7F413CA1BE18",
+   "fk質問": "2C807C10-6888-45FC-B10E-0E9F74A22F58",
+   "質問作成スタンプ": null
+  },
+  {
+   "PrimaryKey": "C44FBE40-3FBE-470E-A2F7-A42A14D6AA46",
+   "回答": "熱がある",
+   "fk結果": "64DC52F9-52C4-4D3A-9130-7F413CA1BE18",
+   "fk質問": "41E8E243-2263-42C1-9429-DAB1450677AB",
+   "質問作成スタンプ": null
+  },
+  {
+   "PrimaryKey": "6BFE509E-4568-4969-AA53-B766C3641373",
+   "回答": "いいえ",
+   "fk結果": "64DC52F9-52C4-4D3A-9130-7F413CA1BE18",
+   "fk質問": "464C49E8-4A1D-429F-8C64-0B9CFA661095",
+   "質問作成スタンプ": null
+  },
+  {
+   "PrimaryKey": "03A8A785-4953-41AC-B3DC-F15689CE3BF3",
+   "回答": null,
+   "fk結果": "64DC52F9-52C4-4D3A-9130-7F413CA1BE18",
+   "fk質問": "B30F842A-EE10-4FF5-AE4E-4686FD8DEE24",
+   "質問作成スタンプ": null
+  },
+  {
+   "PrimaryKey": "122941EB-580E-41F1-ADB8-830BC89AAD75",
+   "回答": null,
+   "fk結果": "64DC52F9-52C4-4D3A-9130-7F413CA1BE18",
+   "fk質問": "DC1BDB34-AEAB-4347-AB03-770314918CC2",
+   "質問作成スタンプ": null
+  },
+  {
+   "PrimaryKey": "047C39C3-24F0-4C71-A612-7F95C6D24436",
+   "回答": "透析, その他",
+   "fk結果": "543A0EE7-629B-45C2-B3BC-27BE9944EF39",
+   "fk質問": "27B6F023-7DA2-4803-B920-8EED45D6915B",
+   "質問作成スタンプ": null
+  },
+  {
+   "PrimaryKey": "C7ACDBA7-8513-4192-8DC8-BBBFAF58D7F8",
+   "回答": "痛い, 腫れた",
+   "fk結果": "543A0EE7-629B-45C2-B3BC-27BE9944EF39",
+   "fk質問": "2C807C10-6888-45FC-B10E-0E9F74A22F58",
+   "質問作成スタンプ": null
+  },
+  {
+   "PrimaryKey": "108DEB6E-FC80-43AD-BDAF-A6E807F1FACC",
+   "回答": "はい",
+   "fk結果": "543A0EE7-629B-45C2-B3BC-27BE9944EF39",
+   "fk質問": "41E8E243-2263-42C1-9429-DAB1450677AB",
+   "質問作成スタンプ": null
+  },
+  {
+   "PrimaryKey": "C9E9C101-8160-43FC-AC60-E8A71354781D",
+   "回答": "なし",
+   "fk結果": "543A0EE7-629B-45C2-B3BC-27BE9944EF39",
+   "fk質問": "464C49E8-4A1D-429F-8C64-0B9CFA661095",
+   "質問作成スタンプ": null
+  },
+  {
+   "PrimaryKey": "B9DF6B21-3138-462B-9E44-72F5B1E4D73B",
+   "回答": "ああああ",
+   "fk結果": "543A0EE7-629B-45C2-B3BC-27BE9944EF39",
+   "fk質問": "B30F842A-EE10-4FF5-AE4E-4686FD8DEE24",
+   "質問作成スタンプ": null
+  },
+  {
+   "PrimaryKey": "0A461D87-3161-4573-9E47-C42058BF8049",
+   "回答": "いいえ",
+   "fk結果": "543A0EE7-629B-45C2-B3BC-27BE9944EF39",
+   "fk質問": "DC1BDB34-AEAB-4347-AB03-770314918CC2",
+   "質問作成スタンプ": null
+  },
+  {
+   "PrimaryKey": "2170495A-6927-5444-8AAE-C5BAB32151E3",
+   "回答": "脳梗塞, 狭心症",
+   "fk結果": "607347CF-4457-8044-94C2-C097F9821113",
+   "fk質問": "27B6F023-7DA2-4803-B920-8EED45D6915B",
+   "質問作成スタンプ": null
+  },
+  {
+   "PrimaryKey": "22CBC541-E77B-C54C-90D5-64E96934D88E",
+   "回答": "痛い, 腫れた",
+   "fk結果": "607347CF-4457-8044-94C2-C097F9821113",
+   "fk質問": "2C807C10-6888-45FC-B10E-0E9F74A22F58",
+   "質問作成スタンプ": null
+  },
+  {
+   "PrimaryKey": "8C6B74D4-0632-B149-BAA5-402DBBC6B9BF",
+   "回答": "はい",
+   "fk結果": "607347CF-4457-8044-94C2-C097F9821113",
+   "fk質問": "41E8E243-2263-42C1-9429-DAB1450677AB",
+   "質問作成スタンプ": null
+  },
+  {
+   "PrimaryKey": "CB493109-49DB-8443-B61A-152C7FDAA53B",
+   "回答": "なし",
+   "fk結果": "607347CF-4457-8044-94C2-C097F9821113",
+   "fk質問": "464C49E8-4A1D-429F-8C64-0B9CFA661095",
+   "質問作成スタンプ": null
+  },
+  {
+   "PrimaryKey": "BC8FC312-D7BA-6146-ADEE-6316417663E6",
+   "回答": "roxionin",
+   "fk結果": "607347CF-4457-8044-94C2-C097F9821113",
+   "fk質問": "B30F842A-EE10-4FF5-AE4E-4686FD8DEE24",
+   "質問作成スタンプ": null
+  },
+  {
+   "PrimaryKey": "11066FB3-8030-5D4D-90B6-671B76F32757",
+   "回答": "はい",
+   "fk結果": "607347CF-4457-8044-94C2-C097F9821113",
+   "fk質問": "DC1BDB34-AEAB-4347-AB03-770314918CC2",
+   "質問作成スタンプ": null
+  },
+  {
+   "PrimaryKey": "707F4A6F-B304-7944-9B91-324BD66EA093",
+   "回答": "yes",
+   "fk結果": "4DB9CBA9-3C02-D84C-86BF-1DB0D29D6E27",
+   "fk質問": "BF7ABCC9-5E8D-9E49-893B-382966766480",
+   "質問作成スタンプ": null
+  },
+  {
+   "PrimaryKey": "40EDE08A-7944-4D51-9191-7C50A9766F25",
+   "回答": "no",
+   "fk結果": "4A781BC7-6272-4DF5-8081-A8BA518A4F37",
+   "fk質問": "BF7ABCC9-5E8D-9E49-893B-382966766480",
+   "質問作成スタンプ": null
+  }
+ ]
+}

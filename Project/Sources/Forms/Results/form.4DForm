@@ -1,0 +1,135 @@
+{
+	"$4d": {
+		"version": "1",
+		"kind": "form"
+	},
+	"windowSizingX": "fixed",
+	"windowSizingY": "fixed",
+	"windowMinWidth": 620,
+	"windowMinHeight": 420,
+	"windowMaxWidth": 620,
+	"windowMaxHeight": 420,
+	"rightMargin": 0,
+	"bottomMargin": 0,
+	"events": [
+		"onLoad"
+	],
+	"windowTitle": "結果",
+	"destination": "detailScreen",
+	"method": "method.4dm",
+	"pages": [
+		{
+			"objects": {}
+		},
+		{
+			"objects": {
+				"background": {
+					"type": "rectangle",
+					"left": 0,
+					"top": 0,
+					"width": 620,
+					"height": 420,
+					"fill": "#F2F2F7",
+					"stroke": "#F2F2F7"
+				},
+				"header": {
+					"type": "text",
+					"text": "結果",
+					"left": 20,
+					"top": 16,
+					"width": 400,
+					"height": 30,
+					"fontSize": 20,
+					"fontWeight": "bold",
+					"verticalAlign": "middle"
+				},
+				"resultsList": {
+					"type": "listbox",
+					"listboxType": "collection",
+					"dataSource": "Form.results",
+					"currentItemSource": "Form.selectedResult",
+					"left": 20,
+					"top": 50,
+					"width": 280,
+					"height": 320,
+					"rowHeight": "26px",
+					"verticalAlign": "middle",
+					"resizingMode": "legacy",
+					"events": [
+						"onSelectionChange"
+					],
+					"method": "ObjectMethods/resultsList.4dm",
+					"columns": [
+						{
+							"name": "colName",
+							"dataSource": "This.名前",
+							"width": 140,
+							"minWidth": 80,
+							"truncateMode": "none",
+							"header": {
+								"name": "hdrName",
+								"text": "名前"
+							}
+						},
+						{
+							"name": "colPatient",
+							"dataSource": "This.患者ID",
+							"width": 120,
+							"minWidth": 60,
+							"truncateMode": "none",
+							"header": {
+								"name": "hdrPatient",
+								"text": "患者ID"
+							}
+						}
+					]
+				},
+				"answersList": {
+					"type": "listbox",
+					"listboxType": "collection",
+					"dataSource": "Form.answers",
+					"left": 320,
+					"top": 50,
+					"width": 280,
+					"height": 320,
+					"rowHeight": "26px",
+					"verticalAlign": "middle",
+					"resizingMode": "legacy",
+					"columns": [
+						{
+							"name": "colQuestion",
+							"dataSource": "This.質問",
+							"width": 160,
+							"minWidth": 100,
+							"truncateMode": "none",
+							"header": {
+								"name": "hdrQuestion",
+								"text": "質問"
+							}
+						},
+						{
+							"name": "colAnswer",
+							"dataSource": "This.回答",
+							"width": 100,
+							"minWidth": 60,
+							"truncateMode": "none",
+							"header": {
+								"name": "hdrAnswer",
+								"text": "回答"
+							}
+						}
+					]
+				},
+				"btnClose": {
+					"type": "button",
+					"text": "閉じる",
+					"left": 500,
+					"top": 380,
+					"width": 100,
+					"height": 28,
+					"action": "cancel"
+				}
+			}
+		}
+	]
+}

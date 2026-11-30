@@ -1,0 +1,57 @@
+{
+  "$4d": {
+    "version": "1",
+    "kind": "form"
+  },
+  "windowSizingX": "fixed",
+  "windowSizingY": "fixed",
+  "windowMinWidth": 480,
+  "windowMinHeight": 640,
+  "windowMaxWidth": 480,
+  "windowMaxHeight": 640,
+  "rightMargin": 0,
+  "bottomMargin": 0,
+  "events": [
+    "onLoad"
+  ],
+  "windowTitle": "問診票",
+  "destination": "detailScreen",
+  "method": "method.4dm",
+  "pages": [
+    {
+      "objects": {}
+    },
+    {
+      "objects": {
+        "background": {
+          "type": "rectangle",
+          "left": 0,
+          "top": 0,
+          "width": 480,
+          "height": 640,
+          "fill": "#FFFFFF",
+          "stroke": "#FFFFFF"
+        },
+        "btnBack": {
+          "type": "button",
+          "text": "戻る",
+          "left": 12,
+          "top": 10,
+          "width": 72,
+          "height": 26,
+          "action": "cancel",
+          "stroke": "#000000"
+        },
+        "webArea": {
+          "type": "webArea",
+          "left": 0,
+          "top": 44,
+          "width": 480,
+          "height": 596,
+          "webEngine": "embedded",
+          "methodsAccessibility": "all"
+        }
+      }
+    }
+  ]
+}
