@@ -38,6 +38,15 @@ The `fm/` and `survey/` folders are the survey material the port was built
 from; they are gitignored — see `Documentation/PORT-NOTES.md` for the full
 mapping and the list of 4D-vs-FileMaker chokepoints hit on the way.
 
+## Screenshots
+
+Captured with 4D 21.2 on macOS (OCR-verified against the FileMaker
+original's strings); see `Documentation/screenshots/`.
+
+![回答フォーム](<Documentation/screenshots/answer.png>)
+![ホーム](<Documentation/screenshots/home.png>)
+![管理者モード](<Documentation/screenshots/admin.png>)
+
 ## Original
 
 © 2025 Claris International Inc. — FileMaker sample 「問診票作成ツール」.
