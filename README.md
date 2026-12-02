@@ -1,7 +1,8 @@
 # FMP_IntakeForm — 問診票作成ツール (4D版)
 
-Claris/FileMaker サンプル「問診票作成ツール」
-(https://content.claris.com/japps/0128) を 4D プロジェクトに移植したものです。
+A 4D port of the Claris/FileMaker sample
+[問診票作成ツール](https://content.claris.com/japps/0128) (patient intake
+form tool).
 
 A patient-intake questionnaire app: staff pick a 問診票 (questionnaire
 form), the patient fills it in an embedded web view, and the answers are

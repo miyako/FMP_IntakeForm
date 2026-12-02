@@ -1,6 +1,26 @@
 {
 	"editors": [
 		{
+			"type": "method",
+			"id": 2147483615,
+			"codeDescriptor": {
+				"type": 2,
+				"formName": "Admin",
+				"objectName": "btnDelete",
+				"methodPath": "/SOURCES/Forms/Admin/ObjectMethods/btnDelete.4dm"
+			}
+		},
+		{
+			"type": "method",
+			"id": 2147483620,
+			"codeDescriptor": {
+				"type": 2,
+				"formName": "FormEdit",
+				"objectName": "btnDeleteQuestion",
+				"methodPath": "/SOURCES/Forms/FormEdit/ObjectMethods/btnDeleteQuestion.4dm"
+			}
+		},
+		{
 			"type": "explorer"
 		}
 	]
