@@ -1,133 +1,134 @@
 {
-	"$4d": {
-		"version": "1",
-		"kind": "form"
-	},
-	"windowSizingX": "fixed",
-	"windowSizingY": "fixed",
-	"windowMinWidth": 560,
-	"windowMinHeight": 420,
-	"windowMaxWidth": 560,
-	"windowMaxHeight": 420,
-	"rightMargin": 0,
-	"bottomMargin": 0,
-	"events": [
-		"onLoad"
-	],
-	"windowTitle": "問診票作成ツール",
-	"destination": "detailScreen",
-	"method": "method.4dm",
-	"pages": [
-		{
-			"objects": {}
-		},
-		{
-			"objects": {
-				"background": {
-					"type": "rectangle",
-					"left": 0,
-					"top": 0,
-					"width": 560,
-					"height": 420,
-					"fill": "#F2F2F7",
-					"stroke": "#F2F2F7"
-				},
-				"header": {
-					"type": "text",
-					"text": "問診票作成ツール",
-					"left": 20,
-					"top": 16,
-					"width": 400,
-					"height": 30,
-					"fontSize": 20,
-					"fontWeight": "bold",
-					"verticalAlign": "middle"
-				},
-				"guidance": {
-					"type": "text",
-					"text": "使用する問診票を下のリストから選択してください（ダブルクリック）。\n問診票を表示してからiPadを患者さまに渡すこと。\n設定ボタンから管理者モードに入れます。管理者モードで問診票編集、新規作成も行えます。",
-					"left": 20,
-					"top": 54,
-					"width": 520,
-					"height": 56,
-					"fontSize": 12,
-					"verticalAlign": "top"
-				},
-				"formsList": {
-					"type": "listbox",
-					"listboxType": "collection",
-					"dataSource": "Form.forms",
-					"currentItemSource": "Form.selectedForm",
-					"left": 20,
-					"top": 118,
-					"width": 520,
-					"height": 230,
-					"rowHeight": "28px",
-					"verticalAlign": "middle",
-					"resizingMode": "legacy",
-					"events": [
-						"onDoubleClick"
-					],
-					"method": "ObjectMethods/formsList.4dm",
-					"columns": [
-						{
-							"name": "colTitle",
-							"dataSource": "This.タイトル",
-							"width": 400,
-							"minWidth": 200,
-							"truncateMode": "none",
-							"header": {
-								"name": "hdrTitle",
-								"text": "問診票"
-							}
-						},
-						{
-							"name": "colCount",
-							"dataSource": "This.質問数",
-							"width": 100,
-							"minWidth": 80,
-							"truncateMode": "none",
-							"header": {
-								"name": "hdrCount",
-								"text": "質問数"
-							}
-						}
-					]
-				},
-				"btnSettings": {
-					"type": "button",
-					"text": "設定",
-					"left": 20,
-					"top": 364,
-					"width": 100,
-					"height": 30,
-					"method": "ObjectMethods/btnSettings.4dm",
-					"events": [
-						"onClick"
-					]
-				},
-				"btnAbout": {
-					"type": "button",
-					"text": "About",
-					"left": 130,
-					"top": 364,
-					"width": 100,
-					"height": 30,
-					"method": "ObjectMethods/btnAbout.4dm",
-					"events": [
-						"onClick"
-					]
-				},
-				"btnClose": {
-					"type": "button",
-					"text": "閉じる",
-					"left": 440,
-					"top": 364,
-					"width": 100,
-					"height": 30,
-					"action": "cancel"
-				}
-			}
-		}
-	]
+  "$4d": {
+    "version": "1",
+    "kind": "form"
+  },
+  "windowSizingX": "fixed",
+  "windowSizingY": "fixed",
+  "windowMinWidth": 560,
+  "windowMinHeight": 420,
+  "windowMaxWidth": 560,
+  "windowMaxHeight": 420,
+  "rightMargin": 0,
+  "bottomMargin": 0,
+  "events": [
+    "onLoad"
+  ],
+  "windowTitle": "問診票作成ツール",
+  "colorScheme": "light",
+  "destination": "detailScreen",
+  "method": "method.4dm",
+  "pages": [
+    {
+      "objects": {}
+    },
+    {
+      "objects": {
+        "background": {
+          "type": "rectangle",
+          "left": 0,
+          "top": 0,
+          "width": 560,
+          "height": 420,
+          "fill": "#F2F2F7",
+          "stroke": "#F2F2F7"
+        },
+        "header": {
+          "type": "text",
+          "text": "問診票作成ツール",
+          "left": 20,
+          "top": 16,
+          "width": 400,
+          "height": 30,
+          "fontSize": 20,
+          "fontWeight": "bold",
+          "verticalAlign": "middle"
+        },
+        "guidance": {
+          "type": "text",
+          "text": "使用する問診票を下のリストから選択してください（ダブルクリック）。\n問診票を表示してからiPadを患者さまに渡すこと。\n設定ボタンから管理者モードに入れます。管理者モードで問診票編集、新規作成も行えます。",
+          "left": 20,
+          "top": 54,
+          "width": 520,
+          "height": 56,
+          "fontSize": 12,
+          "verticalAlign": "top"
+        },
+        "formsList": {
+          "type": "listbox",
+          "listboxType": "collection",
+          "dataSource": "Form.forms",
+          "currentItemSource": "Form.selectedForm",
+          "left": 20,
+          "top": 118,
+          "width": 520,
+          "height": 230,
+          "rowHeight": "28px",
+          "verticalAlign": "middle",
+          "resizingMode": "legacy",
+          "events": [
+            "onDoubleClick"
+          ],
+          "method": "ObjectMethods/formsList.4dm",
+          "columns": [
+            {
+              "name": "colTitle",
+              "dataSource": "This.タイトル",
+              "width": 400,
+              "minWidth": 200,
+              "truncateMode": "none",
+              "header": {
+                "name": "hdrTitle",
+                "text": "問診票"
+              }
+            },
+            {
+              "name": "colCount",
+              "dataSource": "This.質問数",
+              "width": 100,
+              "minWidth": 80,
+              "truncateMode": "none",
+              "header": {
+                "name": "hdrCount",
+                "text": "質問数"
+              }
+            }
+          ]
+        },
+        "btnSettings": {
+          "type": "button",
+          "text": "設定",
+          "left": 20,
+          "top": 364,
+          "width": 100,
+          "height": 30,
+          "method": "ObjectMethods/btnSettings.4dm",
+          "events": [
+            "onClick"
+          ]
+        },
+        "btnAbout": {
+          "type": "button",
+          "text": "About",
+          "left": 130,
+          "top": 364,
+          "width": 100,
+          "height": 30,
+          "method": "ObjectMethods/btnAbout.4dm",
+          "events": [
+            "onClick"
+          ]
+        },
+        "btnClose": {
+          "type": "button",
+          "text": "閉じる",
+          "left": 440,
+          "top": 364,
+          "width": 100,
+          "height": 30,
+          "action": "cancel"
+        }
+      }
+    }
+  ]
 }

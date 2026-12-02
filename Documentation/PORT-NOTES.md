@@ -122,6 +122,13 @@ FileMaker original does when opened with empty tables.
     data URL verbatim leaks that prefix into the page as visible text
     (text before `<!DOCTYPE html>` is rendered). `BuildFormURL` strips
     everything up to the first comma when the value starts with `data:`.
+15. **Pin `"colorScheme": "light"` on every form.** The design is
+    light-only (the FileMaker original's white UI, and the web page is
+    fixed white HTML), so each form pins its color scheme; without the
+    pin a dark-mode desktop renders the uncoloured text objects and
+    native widgets with dark-appearance defaults — white header text on
+    the forced `#F2F2F7` page, no error anywhere. Verified by capturing
+    Home/Admin/Answer with the system in Dark mode after the pin.
 
 ## Verification
 

@@ -1,148 +1,149 @@
 {
-	"$4d": {
-		"version": "1",
-		"kind": "form"
-	},
-	"windowSizingX": "fixed",
-	"windowSizingY": "fixed",
-	"windowMinWidth": 560,
-	"windowMinHeight": 420,
-	"windowMaxWidth": 560,
-	"windowMaxHeight": 420,
-	"rightMargin": 0,
-	"bottomMargin": 0,
-	"events": [
-		"onLoad",
-		"onActivate"
-	],
-	"windowTitle": "管理者モード",
-	"destination": "detailScreen",
-	"method": "method.4dm",
-	"pages": [
-		{
-			"objects": {}
-		},
-		{
-			"objects": {
-				"background": {
-					"type": "rectangle",
-					"left": 0,
-					"top": 0,
-					"width": 560,
-					"height": 420,
-					"fill": "#F2F2F7",
-					"stroke": "#F2F2F7"
-				},
-				"header": {
-					"type": "text",
-					"text": "管理者モード",
-					"left": 20,
-					"top": 16,
-					"width": 400,
-					"height": 30,
-					"fontSize": 20,
-					"fontWeight": "bold",
-					"verticalAlign": "middle"
-				},
-				"adminList": {
-					"type": "listbox",
-					"listboxType": "collection",
-					"dataSource": "Form.forms",
-					"currentItemSource": "Form.selectedForm",
-					"left": 20,
-					"top": 60,
-					"width": 520,
-					"height": 288,
-					"rowHeight": "28px",
-					"verticalAlign": "middle",
-					"resizingMode": "legacy",
-					"events": [
-						"onDoubleClick"
-					],
-					"method": "ObjectMethods/adminList.4dm",
-					"columns": [
-						{
-							"name": "colTitle",
-							"dataSource": "This.タイトル",
-							"width": 400,
-							"minWidth": 200,
-							"truncateMode": "none",
-							"header": {
-								"name": "hdrTitle",
-								"text": "問診票"
-							}
-						},
-						{
-							"name": "colCount",
-							"dataSource": "This.質問数",
-							"width": 100,
-							"minWidth": 80,
-							"truncateMode": "none",
-							"header": {
-								"name": "hdrCount",
-								"text": "質問数"
-							}
-						}
-					]
-				},
-				"btnNew": {
-					"type": "button",
-					"text": "新規",
-					"left": 20,
-					"top": 364,
-					"width": 100,
-					"height": 30,
-					"method": "ObjectMethods/btnNew.4dm",
-					"events": [
-						"onClick"
-					]
-				},
-				"btnEdit": {
-					"type": "button",
-					"text": "編集",
-					"left": 130,
-					"top": 364,
-					"width": 100,
-					"height": 30,
-					"method": "ObjectMethods/btnEdit.4dm",
-					"events": [
-						"onClick"
-					]
-				},
-				"btnDelete": {
-					"type": "button",
-					"text": "削除",
-					"left": 240,
-					"top": 364,
-					"width": 100,
-					"height": 30,
-					"method": "ObjectMethods/btnDelete.4dm",
-					"events": [
-						"onClick"
-					]
-				},
-				"btnResults": {
-					"type": "button",
-					"text": "結果",
-					"left": 350,
-					"top": 364,
-					"width": 80,
-					"height": 30,
-					"method": "ObjectMethods/btnResults.4dm",
-					"events": [
-						"onClick"
-					]
-				},
-				"btnClose": {
-					"type": "button",
-					"text": "閉じる",
-					"left": 440,
-					"top": 364,
-					"width": 100,
-					"height": 30,
-					"action": "cancel"
-				}
-			}
-		}
-	]
+  "$4d": {
+    "version": "1",
+    "kind": "form"
+  },
+  "windowSizingX": "fixed",
+  "windowSizingY": "fixed",
+  "windowMinWidth": 560,
+  "windowMinHeight": 420,
+  "windowMaxWidth": 560,
+  "windowMaxHeight": 420,
+  "rightMargin": 0,
+  "bottomMargin": 0,
+  "events": [
+    "onLoad",
+    "onActivate"
+  ],
+  "windowTitle": "管理者モード",
+  "colorScheme": "light",
+  "destination": "detailScreen",
+  "method": "method.4dm",
+  "pages": [
+    {
+      "objects": {}
+    },
+    {
+      "objects": {
+        "background": {
+          "type": "rectangle",
+          "left": 0,
+          "top": 0,
+          "width": 560,
+          "height": 420,
+          "fill": "#F2F2F7",
+          "stroke": "#F2F2F7"
+        },
+        "header": {
+          "type": "text",
+          "text": "管理者モード",
+          "left": 20,
+          "top": 16,
+          "width": 400,
+          "height": 30,
+          "fontSize": 20,
+          "fontWeight": "bold",
+          "verticalAlign": "middle"
+        },
+        "adminList": {
+          "type": "listbox",
+          "listboxType": "collection",
+          "dataSource": "Form.forms",
+          "currentItemSource": "Form.selectedForm",
+          "left": 20,
+          "top": 60,
+          "width": 520,
+          "height": 288,
+          "rowHeight": "28px",
+          "verticalAlign": "middle",
+          "resizingMode": "legacy",
+          "events": [
+            "onDoubleClick"
+          ],
+          "method": "ObjectMethods/adminList.4dm",
+          "columns": [
+            {
+              "name": "colTitle",
+              "dataSource": "This.タイトル",
+              "width": 400,
+              "minWidth": 200,
+              "truncateMode": "none",
+              "header": {
+                "name": "hdrTitle",
+                "text": "問診票"
+              }
+            },
+            {
+              "name": "colCount",
+              "dataSource": "This.質問数",
+              "width": 100,
+              "minWidth": 80,
+              "truncateMode": "none",
+              "header": {
+                "name": "hdrCount",
+                "text": "質問数"
+              }
+            }
+          ]
+        },
+        "btnNew": {
+          "type": "button",
+          "text": "新規",
+          "left": 20,
+          "top": 364,
+          "width": 100,
+          "height": 30,
+          "method": "ObjectMethods/btnNew.4dm",
+          "events": [
+            "onClick"
+          ]
+        },
+        "btnEdit": {
+          "type": "button",
+          "text": "編集",
+          "left": 130,
+          "top": 364,
+          "width": 100,
+          "height": 30,
+          "method": "ObjectMethods/btnEdit.4dm",
+          "events": [
+            "onClick"
+          ]
+        },
+        "btnDelete": {
+          "type": "button",
+          "text": "削除",
+          "left": 240,
+          "top": 364,
+          "width": 100,
+          "height": 30,
+          "method": "ObjectMethods/btnDelete.4dm",
+          "events": [
+            "onClick"
+          ]
+        },
+        "btnResults": {
+          "type": "button",
+          "text": "結果",
+          "left": 350,
+          "top": 364,
+          "width": 80,
+          "height": 30,
+          "method": "ObjectMethods/btnResults.4dm",
+          "events": [
+            "onClick"
+          ]
+        },
+        "btnClose": {
+          "type": "button",
+          "text": "閉じる",
+          "left": 440,
+          "top": 364,
+          "width": 100,
+          "height": 30,
+          "action": "cancel"
+        }
+      }
+    }
+  ]
 }

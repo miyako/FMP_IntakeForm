@@ -1,189 +1,177 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE base SYSTEM "http://www.4d.com/dtd/2007/base.dtd" >
 <base name="IntakeForm" uuid="B0000000000000000000000000000000" collation_locale="en-gb">
-  <schema name="DEFAULT_SCHEMA"/>
-
-  <table name="問診票作成ツール" uuid="A0010000000000000000000000000000" id="1">
-    <field name="ID" uuid="F0010001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
-    <field name="fmID" uuid="F0010002000000000000000000000000" type="14" id="2"/>
-    <field name="logo" uuid="F0010003000000000000000000000000" type="12" id="3"/>
-    <field name="スタッフ確認コード" uuid="F0010004000000000000000000000000" type="14" id="4"/>
-    <field name="MainHTML" uuid="F0010005000000000000000000000000" type="14" id="5"/>
-    <primary_key field_name="ID" field_uuid="F0010001000000000000000000000000"/>
-  </table>
-
-  <table name="問診票" uuid="A0020000000000000000000000000000" id="2">
-    <field name="ID" uuid="F0020001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
-    <field name="fmID" uuid="F0020002000000000000000000000000" type="14" id="2"/>
-    <field name="タイトル" uuid="F0020003000000000000000000000000" type="14" id="3"/>
-    <primary_key field_name="ID" field_uuid="F0020001000000000000000000000000"/>
-  </table>
-
-  <table name="質問" uuid="A0030000000000000000000000000000" id="3">
-    <field name="ID" uuid="F0030001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
-    <field name="fmID" uuid="F0030002000000000000000000000000" type="14" id="2"/>
-    <field name="fk問診票" uuid="F0030003000000000000000000000000" type="14" id="3"/>
-    <field name="問診票ID" uuid="F0030004000000000000000000000000" type="4" id="4"/>
-    <field name="タイプ" uuid="F0030005000000000000000000000000" type="14" id="5"/>
-    <field name="質問" uuid="F0030006000000000000000000000000" type="14" id="6"/>
-    <field name="選択項目" uuid="F0030007000000000000000000000000" type="14" id="7"/>
-    <field name="並び順" uuid="F0030008000000000000000000000000" type="4" id="8"/>
-    <primary_key field_name="ID" field_uuid="F0030001000000000000000000000000"/>
-  </table>
-
-  <table name="質問細目" uuid="A0040000000000000000000000000000" id="4">
-    <field name="ID" uuid="F0040001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
-    <field name="fmID" uuid="F0040002000000000000000000000000" type="14" id="2"/>
-    <field name="項目名" uuid="F0040003000000000000000000000000" type="14" id="3"/>
-    <field name="fk質問" uuid="F0040004000000000000000000000000" type="14" id="4"/>
-    <field name="質問ID" uuid="F0040005000000000000000000000000" type="4" id="5"/>
-    <primary_key field_name="ID" field_uuid="F0040001000000000000000000000000"/>
-  </table>
-
-  <table name="結果" uuid="A0050000000000000000000000000000" id="5">
-    <field name="ID" uuid="F0050001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
-    <field name="fmID" uuid="F0050002000000000000000000000000" type="14" id="2"/>
-    <field name="名前" uuid="F0050003000000000000000000000000" type="14" id="3"/>
-    <field name="患者ID" uuid="F0050004000000000000000000000000" type="14" id="4"/>
-    <field name="fk問診票" uuid="F0050005000000000000000000000000" type="14" id="5"/>
-    <field name="問診票ID" uuid="F0050006000000000000000000000000" type="4" id="6"/>
-    <field name="fk質問" uuid="F0050007000000000000000000000000" type="14" id="7"/>
-    <primary_key field_name="ID" field_uuid="F0050001000000000000000000000000"/>
-  </table>
-
-  <table name="回答" uuid="A0060000000000000000000000000000" id="6">
-    <field name="ID" uuid="F0060001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
-    <field name="fmID" uuid="F0060002000000000000000000000000" type="14" id="2"/>
-    <field name="回答" uuid="F0060003000000000000000000000000" type="14" id="3"/>
-    <field name="fk結果" uuid="F0060004000000000000000000000000" type="14" id="4"/>
-    <field name="結果ID" uuid="F0060005000000000000000000000000" type="4" id="5"/>
-    <field name="fk質問" uuid="F0060006000000000000000000000000" type="14" id="6"/>
-    <field name="質問ID" uuid="F0060007000000000000000000000000" type="4" id="7"/>
-    <field name="質問作成スタンプ" uuid="F0060008000000000000000000000000" type="14" id="8"/>
-    <primary_key field_name="ID" field_uuid="F0060001000000000000000000000000"/>
-  </table>
-
-  <relation name_Nto1="問診票" name_1toN="質問リスト" uuid="D0000001000000000000000000000000"
-    auto_load_Nto1="false" auto_load_1toN="false" integrity="none" state="1">
-    <related_field kind="source">
-      <field_ref uuid="F0030004000000000000000000000000" name="問診票ID">
-        <table_ref uuid="A0030000000000000000000000000000" name="質問"/>
-      </field_ref>
-    </related_field>
-    <related_field kind="destination">
-      <field_ref uuid="F0020001000000000000000000000000" name="ID">
-        <table_ref uuid="A0020000000000000000000000000000" name="問診票"/>
-      </field_ref>
-    </related_field>
-  </relation>
-  <relation name_Nto1="質問" name_1toN="細目リスト" uuid="D0000002000000000000000000000000"
-    auto_load_Nto1="false" auto_load_1toN="false" integrity="none" state="1">
-    <related_field kind="source">
-      <field_ref uuid="F0040005000000000000000000000000" name="質問ID">
-        <table_ref uuid="A0040000000000000000000000000000" name="質問細目"/>
-      </field_ref>
-    </related_field>
-    <related_field kind="destination">
-      <field_ref uuid="F0030001000000000000000000000000" name="ID">
-        <table_ref uuid="A0030000000000000000000000000000" name="質問"/>
-      </field_ref>
-    </related_field>
-  </relation>
-  <relation name_Nto1="問診票" name_1toN="結果リスト" uuid="D0000003000000000000000000000000"
-    auto_load_Nto1="false" auto_load_1toN="false" integrity="none" state="1">
-    <related_field kind="source">
-      <field_ref uuid="F0050006000000000000000000000000" name="問診票ID">
-        <table_ref uuid="A0050000000000000000000000000000" name="結果"/>
-      </field_ref>
-    </related_field>
-    <related_field kind="destination">
-      <field_ref uuid="F0020001000000000000000000000000" name="ID">
-        <table_ref uuid="A0020000000000000000000000000000" name="問診票"/>
-      </field_ref>
-    </related_field>
-  </relation>
-  <relation name_Nto1="結果" name_1toN="回答リスト" uuid="D0000004000000000000000000000000"
-    auto_load_Nto1="false" auto_load_1toN="false" integrity="none" state="1">
-    <related_field kind="source">
-      <field_ref uuid="F0060005000000000000000000000000" name="結果ID">
-        <table_ref uuid="A0060000000000000000000000000000" name="回答"/>
-      </field_ref>
-    </related_field>
-    <related_field kind="destination">
-      <field_ref uuid="F0050001000000000000000000000000" name="ID">
-        <table_ref uuid="A0050000000000000000000000000000" name="結果"/>
-      </field_ref>
-    </related_field>
-  </relation>
-  <relation name_Nto1="質問" name_1toN="回答リスト" uuid="D0000005000000000000000000000000"
-    auto_load_Nto1="false" auto_load_1toN="false" integrity="none" state="1">
-    <related_field kind="source">
-      <field_ref uuid="F0060007000000000000000000000000" name="質問ID">
-        <table_ref uuid="A0060000000000000000000000000000" name="回答"/>
-      </field_ref>
-    </related_field>
-    <related_field kind="destination">
-      <field_ref uuid="F0030001000000000000000000000000" name="ID">
-        <table_ref uuid="A0030000000000000000000000000000" name="質問"/>
-      </field_ref>
-    </related_field>
-  </relation>
-
-  <index kind="regular" unique_keys="true" uuid="C0010001000000000000000000000000" type="7">
-    <field_ref uuid="F0010001000000000000000000000000" name="ID">
-      <table_ref uuid="A0010000000000000000000000000000" name="問診票作成ツール"/>
-    </field_ref>
-  </index>
-  <index kind="regular" unique_keys="true" uuid="C0020001000000000000000000000000" type="7">
-    <field_ref uuid="F0020001000000000000000000000000" name="ID">
-      <table_ref uuid="A0020000000000000000000000000000" name="問診票"/>
-    </field_ref>
-  </index>
-  <index kind="regular" unique_keys="true" uuid="C0030001000000000000000000000000" type="7">
-    <field_ref uuid="F0030001000000000000000000000000" name="ID">
-      <table_ref uuid="A0030000000000000000000000000000" name="質問"/>
-    </field_ref>
-  </index>
-  <index kind="regular" unique_keys="true" uuid="C0040001000000000000000000000000" type="7">
-    <field_ref uuid="F0040001000000000000000000000000" name="ID">
-      <table_ref uuid="A0040000000000000000000000000000" name="質問細目"/>
-    </field_ref>
-  </index>
-  <index kind="regular" unique_keys="true" uuid="C0050001000000000000000000000000" type="7">
-    <field_ref uuid="F0050001000000000000000000000000" name="ID">
-      <table_ref uuid="A0050000000000000000000000000000" name="結果"/>
-    </field_ref>
-  </index>
-  <index kind="regular" unique_keys="true" uuid="C0060001000000000000000000000000" type="7">
-    <field_ref uuid="F0060001000000000000000000000000" name="ID">
-      <table_ref uuid="A0060000000000000000000000000000" name="回答"/>
-    </field_ref>
-  </index>
-  <index kind="regular" unique_keys="false" uuid="C0030014000000000000000000000000" type="3">
-    <field_ref uuid="F0030004000000000000000000000000" name="問診票ID">
-      <table_ref uuid="A0030000000000000000000000000000" name="質問"/>
-    </field_ref>
-  </index>
-  <index kind="regular" unique_keys="false" uuid="C0040015000000000000000000000000" type="3">
-    <field_ref uuid="F0040005000000000000000000000000" name="質問ID">
-      <table_ref uuid="A0040000000000000000000000000000" name="質問細目"/>
-    </field_ref>
-  </index>
-  <index kind="regular" unique_keys="false" uuid="C0050016000000000000000000000000" type="3">
-    <field_ref uuid="F0050006000000000000000000000000" name="問診票ID">
-      <table_ref uuid="A0050000000000000000000000000000" name="結果"/>
-    </field_ref>
-  </index>
-  <index kind="regular" unique_keys="false" uuid="C0060015000000000000000000000000" type="3">
-    <field_ref uuid="F0060005000000000000000000000000" name="結果ID">
-      <table_ref uuid="A0060000000000000000000000000000" name="回答"/>
-    </field_ref>
-  </index>
-  <index kind="regular" unique_keys="false" uuid="C0060017000000000000000000000000" type="3">
-    <field_ref uuid="F0060007000000000000000000000000" name="質問ID">
-      <table_ref uuid="A0060000000000000000000000000000" name="回答"/>
-    </field_ref>
-  </index>
-
-  <base_extra>
-    <journal_file journal_file_enabled="true"/>
-  </base_extra>
+	<schema name="DEFAULT_SCHEMA"/>
+	<table name="問診票作成ツール" uuid="A0010000000000000000000000000000" id="1">
+		<field name="ID" uuid="F0010001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
+		<field name="fmID" uuid="F0010002000000000000000000000000" type="14" id="2"/>
+		<field name="logo" uuid="F0010003000000000000000000000000" type="12" id="3"/>
+		<field name="スタッフ確認コード" uuid="F0010004000000000000000000000000" type="14" id="4"/>
+		<field name="MainHTML" uuid="F0010005000000000000000000000000" type="14" id="5"/>
+		<primary_key field_name="ID" field_uuid="F0010001000000000000000000000000"/>
+	</table>
+	<table name="問診票" uuid="A0020000000000000000000000000000" id="2">
+		<field name="ID" uuid="F0020001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
+		<field name="fmID" uuid="F0020002000000000000000000000000" type="14" id="2"/>
+		<field name="タイトル" uuid="F0020003000000000000000000000000" type="14" id="3"/>
+		<primary_key field_name="ID" field_uuid="F0020001000000000000000000000000"/>
+	</table>
+	<table name="質問" uuid="A0030000000000000000000000000000" id="3">
+		<field name="ID" uuid="F0030001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
+		<field name="fmID" uuid="F0030002000000000000000000000000" type="14" id="2"/>
+		<field name="fk問診票" uuid="F0030003000000000000000000000000" type="14" id="3"/>
+		<field name="問診票ID" uuid="F0030004000000000000000000000000" type="4" id="4"/>
+		<field name="タイプ" uuid="F0030005000000000000000000000000" type="14" id="5"/>
+		<field name="質問" uuid="F0030006000000000000000000000000" type="14" id="6"/>
+		<field name="選択項目" uuid="F0030007000000000000000000000000" type="14" id="7"/>
+		<field name="並び順" uuid="F0030008000000000000000000000000" type="4" id="8"/>
+		<primary_key field_name="ID" field_uuid="F0030001000000000000000000000000"/>
+	</table>
+	<table name="質問細目" uuid="A0040000000000000000000000000000" id="4">
+		<field name="ID" uuid="F0040001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
+		<field name="fmID" uuid="F0040002000000000000000000000000" type="14" id="2"/>
+		<field name="項目名" uuid="F0040003000000000000000000000000" type="14" id="3"/>
+		<field name="fk質問" uuid="F0040004000000000000000000000000" type="14" id="4"/>
+		<field name="質問ID" uuid="F0040005000000000000000000000000" type="4" id="5"/>
+		<primary_key field_name="ID" field_uuid="F0040001000000000000000000000000"/>
+	</table>
+	<table name="結果" uuid="A0050000000000000000000000000000" id="5">
+		<field name="ID" uuid="F0050001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
+		<field name="fmID" uuid="F0050002000000000000000000000000" type="14" id="2"/>
+		<field name="名前" uuid="F0050003000000000000000000000000" type="14" id="3"/>
+		<field name="患者ID" uuid="F0050004000000000000000000000000" type="14" id="4"/>
+		<field name="fk問診票" uuid="F0050005000000000000000000000000" type="14" id="5"/>
+		<field name="問診票ID" uuid="F0050006000000000000000000000000" type="4" id="6"/>
+		<field name="fk質問" uuid="F0050007000000000000000000000000" type="14" id="7"/>
+		<primary_key field_name="ID" field_uuid="F0050001000000000000000000000000"/>
+	</table>
+	<table name="回答" uuid="A0060000000000000000000000000000" id="6">
+		<field name="ID" uuid="F0060001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
+		<field name="fmID" uuid="F0060002000000000000000000000000" type="14" id="2"/>
+		<field name="回答" uuid="F0060003000000000000000000000000" type="14" id="3"/>
+		<field name="fk結果" uuid="F0060004000000000000000000000000" type="14" id="4"/>
+		<field name="結果ID" uuid="F0060005000000000000000000000000" type="4" id="5"/>
+		<field name="fk質問" uuid="F0060006000000000000000000000000" type="14" id="6"/>
+		<field name="質問ID" uuid="F0060007000000000000000000000000" type="4" id="7"/>
+		<field name="質問作成スタンプ" uuid="F0060008000000000000000000000000" type="14" id="8"/>
+		<primary_key field_name="ID" field_uuid="F0060001000000000000000000000000"/>
+	</table>
+	<relation uuid="D0000001000000000000000000000000" name_Nto1="問診票" name_1toN="質問リスト" state="1">
+		<related_field kind="source">
+			<field_ref uuid="F0030004000000000000000000000000" name="問診票ID">
+				<table_ref uuid="A0030000000000000000000000000000" name="質問"/>
+			</field_ref>
+		</related_field>
+		<related_field kind="destination">
+			<field_ref uuid="F0020001000000000000000000000000" name="ID">
+				<table_ref uuid="A0020000000000000000000000000000" name="問診票"/>
+			</field_ref>
+		</related_field>
+	</relation>
+	<relation uuid="D0000002000000000000000000000000" name_Nto1="質問" name_1toN="細目リスト" state="1">
+		<related_field kind="source">
+			<field_ref uuid="F0040005000000000000000000000000" name="質問ID">
+				<table_ref uuid="A0040000000000000000000000000000" name="質問細目"/>
+			</field_ref>
+		</related_field>
+		<related_field kind="destination">
+			<field_ref uuid="F0030001000000000000000000000000" name="ID">
+				<table_ref uuid="A0030000000000000000000000000000" name="質問"/>
+			</field_ref>
+		</related_field>
+	</relation>
+	<relation uuid="D0000003000000000000000000000000" name_Nto1="問診票" name_1toN="結果リスト" state="1">
+		<related_field kind="source">
+			<field_ref uuid="F0050006000000000000000000000000" name="問診票ID">
+				<table_ref uuid="A0050000000000000000000000000000" name="結果"/>
+			</field_ref>
+		</related_field>
+		<related_field kind="destination">
+			<field_ref uuid="F0020001000000000000000000000000" name="ID">
+				<table_ref uuid="A0020000000000000000000000000000" name="問診票"/>
+			</field_ref>
+		</related_field>
+	</relation>
+	<relation uuid="D0000004000000000000000000000000" name_Nto1="結果" name_1toN="回答リスト" state="1">
+		<related_field kind="source">
+			<field_ref uuid="F0060005000000000000000000000000" name="結果ID">
+				<table_ref uuid="A0060000000000000000000000000000" name="回答"/>
+			</field_ref>
+		</related_field>
+		<related_field kind="destination">
+			<field_ref uuid="F0050001000000000000000000000000" name="ID">
+				<table_ref uuid="A0050000000000000000000000000000" name="結果"/>
+			</field_ref>
+		</related_field>
+	</relation>
+	<relation uuid="D0000005000000000000000000000000" name_Nto1="質問" name_1toN="回答リスト" state="1">
+		<related_field kind="source">
+			<field_ref uuid="F0060007000000000000000000000000" name="質問ID">
+				<table_ref uuid="A0060000000000000000000000000000" name="回答"/>
+			</field_ref>
+		</related_field>
+		<related_field kind="destination">
+			<field_ref uuid="F0030001000000000000000000000000" name="ID">
+				<table_ref uuid="A0030000000000000000000000000000" name="質問"/>
+			</field_ref>
+		</related_field>
+	</relation>
+	<index kind="regular" unique_keys="true" uuid="C0010001000000000000000000000000" type="7">
+		<field_ref uuid="F0010001000000000000000000000000" name="ID">
+			<table_ref uuid="A0010000000000000000000000000000" name="問診票作成ツール"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0020001000000000000000000000000" type="7">
+		<field_ref uuid="F0020001000000000000000000000000" name="ID">
+			<table_ref uuid="A0020000000000000000000000000000" name="問診票"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0030001000000000000000000000000" type="7">
+		<field_ref uuid="F0030001000000000000000000000000" name="ID">
+			<table_ref uuid="A0030000000000000000000000000000" name="質問"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="C0030014000000000000000000000000" type="3">
+		<field_ref uuid="F0030004000000000000000000000000" name="問診票ID">
+			<table_ref uuid="A0030000000000000000000000000000" name="質問"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0040001000000000000000000000000" type="7">
+		<field_ref uuid="F0040001000000000000000000000000" name="ID">
+			<table_ref uuid="A0040000000000000000000000000000" name="質問細目"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="C0040015000000000000000000000000" type="3">
+		<field_ref uuid="F0040005000000000000000000000000" name="質問ID">
+			<table_ref uuid="A0040000000000000000000000000000" name="質問細目"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0050001000000000000000000000000" type="7">
+		<field_ref uuid="F0050001000000000000000000000000" name="ID">
+			<table_ref uuid="A0050000000000000000000000000000" name="結果"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="C0050016000000000000000000000000" type="3">
+		<field_ref uuid="F0050006000000000000000000000000" name="問診票ID">
+			<table_ref uuid="A0050000000000000000000000000000" name="結果"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0060001000000000000000000000000" type="7">
+		<field_ref uuid="F0060001000000000000000000000000" name="ID">
+			<table_ref uuid="A0060000000000000000000000000000" name="回答"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="C0060015000000000000000000000000" type="3">
+		<field_ref uuid="F0060005000000000000000000000000" name="結果ID">
+			<table_ref uuid="A0060000000000000000000000000000" name="回答"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="C0060017000000000000000000000000" type="3">
+		<field_ref uuid="F0060007000000000000000000000000" name="質問ID">
+			<table_ref uuid="A0060000000000000000000000000000" name="回答"/>
+		</field_ref>
+	</index>
+	<base_extra>
+		<journal_file journal_file_enabled="true"/>
+	</base_extra>
 </base>

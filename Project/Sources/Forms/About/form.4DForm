@@ -1,65 +1,66 @@
 {
-	"$4d": {
-		"version": "1",
-		"kind": "form"
-	},
-	"windowSizingX": "fixed",
-	"windowSizingY": "fixed",
-	"windowMinWidth": 420,
-	"windowMinHeight": 260,
-	"windowMaxWidth": 420,
-	"windowMaxHeight": 260,
-	"rightMargin": 0,
-	"bottomMargin": 0,
-	"events": [],
-	"windowTitle": "About",
-	"destination": "detailScreen",
-	"pages": [
-		{
-			"objects": {}
-		},
-		{
-			"objects": {
-				"background": {
-					"type": "rectangle",
-					"left": 0,
-					"top": 0,
-					"width": 420,
-					"height": 260,
-					"fill": "#F2F2F7",
-					"stroke": "#F2F2F7"
-				},
-				"header": {
-					"type": "text",
-					"text": "問診票作成ツール",
-					"left": 20,
-					"top": 20,
-					"width": 380,
-					"height": 30,
-					"fontSize": 18,
-					"fontWeight": "bold",
-					"verticalAlign": "middle"
-				},
-				"aboutText": {
-					"type": "text",
-					"text": "4D版サンプルアプリケーション\n\nオリジナル: Claris/FileMaker サンプル「問診票作成ツール」\n© 株式会社DBPowers\n\nFileMaker版を4Dプロジェクトに移植したものです。\n元データは Resources/seed.json から初回起動時に取り込まれます。",
-					"left": 20,
-					"top": 60,
-					"width": 380,
-					"height": 130,
-					"fontSize": 12,
-					"verticalAlign": "top"
-				},
-				"btnOK": {
-					"type": "button",
-					"text": "OK",
-					"left": 310,
-					"top": 216,
-					"width": 90,
-					"height": 28,
-					"action": "cancel"
-				}
-			}
-		}
-	]
+  "$4d": {
+    "version": "1",
+    "kind": "form"
+  },
+  "windowSizingX": "fixed",
+  "windowSizingY": "fixed",
+  "windowMinWidth": 420,
+  "windowMinHeight": 260,
+  "windowMaxWidth": 420,
+  "windowMaxHeight": 260,
+  "rightMargin": 0,
+  "bottomMargin": 0,
+  "events": [],
+  "windowTitle": "About",
+  "colorScheme": "light",
+  "destination": "detailScreen",
+  "pages": [
+    {
+      "objects": {}
+    },
+    {
+      "objects": {
+        "background": {
+          "type": "rectangle",
+          "left": 0,
+          "top": 0,
+          "width": 420,
+          "height": 260,
+          "fill": "#F2F2F7",
+          "stroke": "#F2F2F7"
+        },
+        "header": {
+          "type": "text",
+          "text": "問診票作成ツール",
+          "left": 20,
+          "top": 20,
+          "width": 380,
+          "height": 30,
+          "fontSize": 18,
+          "fontWeight": "bold",
+          "verticalAlign": "middle"
+        },
+        "aboutText": {
+          "type": "text",
+          "text": "4D版サンプルアプリケーション\n\nオリジナル: Claris/FileMaker サンプル「問診票作成ツール」\n© 株式会社DBPowers\n\nFileMaker版を4Dプロジェクトに移植したものです。\n元データは Resources/seed.json から初回起動時に取り込まれます。",
+          "left": 20,
+          "top": 60,
+          "width": 380,
+          "height": 130,
+          "fontSize": 12,
+          "verticalAlign": "top"
+        },
+        "btnOK": {
+          "type": "button",
+          "text": "OK",
+          "left": 310,
+          "top": 216,
+          "width": 90,
+          "height": 28,
+          "action": "cancel"
+        }
+      }
+    }
+  ]
 }

@@ -15,6 +15,7 @@
     "onLoad"
   ],
   "windowTitle": "問診票",
+  "colorScheme": "light",
   "destination": "detailScreen",
   "method": "method.4dm",
   "pages": [

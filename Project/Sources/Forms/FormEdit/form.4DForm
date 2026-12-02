@@ -1,258 +1,259 @@
 {
-	"$4d": {
-		"version": "1",
-		"kind": "form"
-	},
-	"windowSizingX": "fixed",
-	"windowSizingY": "fixed",
-	"windowMinWidth": 620,
-	"windowMinHeight": 560,
-	"windowMaxWidth": 620,
-	"windowMaxHeight": 560,
-	"rightMargin": 0,
-	"bottomMargin": 0,
-	"events": [
-		"onLoad"
-	],
-	"windowTitle": "問診票編集",
-	"destination": "detailScreen",
-	"method": "method.4dm",
-	"pages": [
-		{
-			"objects": {}
-		},
-		{
-			"objects": {
-				"background": {
-					"type": "rectangle",
-					"left": 0,
-					"top": 0,
-					"width": 620,
-					"height": 560,
-					"fill": "#F2F2F7",
-					"stroke": "#F2F2F7"
-				},
-				"header": {
-					"type": "text",
-					"text": "問診票編集",
-					"left": 20,
-					"top": 16,
-					"width": 400,
-					"height": 30,
-					"fontSize": 20,
-					"fontWeight": "bold",
-					"verticalAlign": "middle"
-				},
-				"labelTitle": {
-					"type": "text",
-					"text": "タイトル",
-					"left": 20,
-					"top": 62,
-					"width": 60,
-					"height": 20,
-					"verticalAlign": "middle"
-				},
-				"inputTitle": {
-					"type": "input",
-					"dataSource": "Form.title",
-					"dataSourceTypeHint": "text",
-					"left": 90,
-					"top": 60,
-					"width": 510,
-					"height": 24
-				},
-				"questionsList": {
-					"type": "listbox",
-					"listboxType": "collection",
-					"dataSource": "Form.questions",
-					"currentItemSource": "Form.selectedQuestion",
-					"left": 20,
-					"top": 100,
-					"width": 280,
-					"height": 340,
-					"rowHeight": "26px",
-					"verticalAlign": "middle",
-					"resizingMode": "legacy",
-					"events": [
-						"onSelectionChange"
-					],
-					"method": "ObjectMethods/questionsList.4dm",
-					"columns": [
-						{
-							"name": "colQuestion",
-							"dataSource": "This.質問",
-							"width": 190,
-							"minWidth": 120,
-							"truncateMode": "none",
-							"header": {
-								"name": "hdrQuestion",
-								"text": "質問"
-							}
-						},
-						{
-							"name": "colType",
-							"dataSource": "This.タイプ",
-							"width": 70,
-							"minWidth": 60,
-							"truncateMode": "none",
-							"header": {
-								"name": "hdrType",
-								"text": "タイプ"
-							}
-						}
-					]
-				},
-				"labelQuestion": {
-					"type": "text",
-					"text": "質問",
-					"left": 320,
-					"top": 110,
-					"width": 60,
-					"height": 20,
-					"verticalAlign": "middle"
-				},
-				"inputQuestion": {
-					"type": "input",
-					"dataSource": "Form.qText",
-					"dataSourceTypeHint": "text",
-					"left": 320,
-					"top": 134,
-					"width": 280,
-					"height": 24
-				},
-				"labelType": {
-					"type": "text",
-					"text": "タイプ",
-					"left": 320,
-					"top": 170,
-					"width": 60,
-					"height": 20,
-					"verticalAlign": "middle"
-				},
-				"dropType": {
-					"type": "dropdown",
-					"dataSource": "Form.qType",
-					"dataSourceTypeHint": "object",
-					"left": 390,
-					"top": 168,
-					"width": 120,
-					"height": 24
-				},
-				"labelChoices": {
-					"type": "text",
-					"text": "選択項目",
-					"left": 320,
-					"top": 206,
-					"width": 100,
-					"height": 20,
-					"verticalAlign": "middle"
-				},
-				"choicesList": {
-					"type": "listbox",
-					"listboxType": "collection",
-					"dataSource": "Form.choices",
-					"currentItemSource": "Form.selectedChoice",
-					"left": 320,
-					"top": 230,
-					"width": 280,
-					"height": 180,
-					"rowHeight": "26px",
-					"verticalAlign": "middle",
-					"resizingMode": "legacy",
-					"columns": [
-						{
-							"name": "colItem",
-							"dataSource": "This.項目名",
-							"width": 260,
-							"minWidth": 150,
-							"truncateMode": "none",
-							"header": {
-								"name": "hdrItem",
-								"text": "項目名"
-							}
-						}
-					]
-				},
-				"inputChoice": {
-					"type": "input",
-					"dataSource": "Form.newChoice",
-					"dataSourceTypeHint": "text",
-					"left": 320,
-					"top": 420,
-					"width": 196,
-					"height": 24
-				},
-				"btnAddChoice": {
-					"type": "button",
-					"text": "追加",
-					"left": 524,
-					"top": 420,
-					"width": 76,
-					"height": 24,
-					"method": "ObjectMethods/btnAddChoice.4dm",
-					"events": [
-						"onClick"
-					]
-				},
-				"btnDeleteChoice": {
-					"type": "button",
-					"text": "選択項目を削除",
-					"left": 320,
-					"top": 452,
-					"width": 140,
-					"height": 24,
-					"method": "ObjectMethods/btnDeleteChoice.4dm",
-					"events": [
-						"onClick"
-					]
-				},
-				"btnAddQuestion": {
-					"type": "button",
-					"text": "質問を追加",
-					"left": 20,
-					"top": 500,
-					"width": 110,
-					"height": 28,
-					"method": "ObjectMethods/btnAddQuestion.4dm",
-					"events": [
-						"onClick"
-					]
-				},
-				"btnDeleteQuestion": {
-					"type": "button",
-					"text": "質問を削除",
-					"left": 140,
-					"top": 500,
-					"width": 110,
-					"height": 28,
-					"method": "ObjectMethods/btnDeleteQuestion.4dm",
-					"events": [
-						"onClick"
-					]
-				},
-				"btnSave": {
-					"type": "button",
-					"text": "保存",
-					"left": 440,
-					"top": 500,
-					"width": 80,
-					"height": 28,
-					"action": "accept",
-					"method": "ObjectMethods/btnSave.4dm",
-					"events": [
-						"onClick"
-					]
-				},
-				"btnCancel": {
-					"type": "button",
-					"text": "キャンセル",
-					"left": 530,
-					"top": 500,
-					"width": 80,
-					"height": 28,
-					"action": "cancel"
-				}
-			}
-		}
-	]
+  "$4d": {
+    "version": "1",
+    "kind": "form"
+  },
+  "windowSizingX": "fixed",
+  "windowSizingY": "fixed",
+  "windowMinWidth": 620,
+  "windowMinHeight": 560,
+  "windowMaxWidth": 620,
+  "windowMaxHeight": 560,
+  "rightMargin": 0,
+  "bottomMargin": 0,
+  "events": [
+    "onLoad"
+  ],
+  "windowTitle": "問診票編集",
+  "colorScheme": "light",
+  "destination": "detailScreen",
+  "method": "method.4dm",
+  "pages": [
+    {
+      "objects": {}
+    },
+    {
+      "objects": {
+        "background": {
+          "type": "rectangle",
+          "left": 0,
+          "top": 0,
+          "width": 620,
+          "height": 560,
+          "fill": "#F2F2F7",
+          "stroke": "#F2F2F7"
+        },
+        "header": {
+          "type": "text",
+          "text": "問診票編集",
+          "left": 20,
+          "top": 16,
+          "width": 400,
+          "height": 30,
+          "fontSize": 20,
+          "fontWeight": "bold",
+          "verticalAlign": "middle"
+        },
+        "labelTitle": {
+          "type": "text",
+          "text": "タイトル",
+          "left": 20,
+          "top": 62,
+          "width": 60,
+          "height": 20,
+          "verticalAlign": "middle"
+        },
+        "inputTitle": {
+          "type": "input",
+          "dataSource": "Form.title",
+          "dataSourceTypeHint": "text",
+          "left": 90,
+          "top": 60,
+          "width": 510,
+          "height": 24
+        },
+        "questionsList": {
+          "type": "listbox",
+          "listboxType": "collection",
+          "dataSource": "Form.questions",
+          "currentItemSource": "Form.selectedQuestion",
+          "left": 20,
+          "top": 100,
+          "width": 280,
+          "height": 340,
+          "rowHeight": "26px",
+          "verticalAlign": "middle",
+          "resizingMode": "legacy",
+          "events": [
+            "onSelectionChange"
+          ],
+          "method": "ObjectMethods/questionsList.4dm",
+          "columns": [
+            {
+              "name": "colQuestion",
+              "dataSource": "This.質問",
+              "width": 190,
+              "minWidth": 120,
+              "truncateMode": "none",
+              "header": {
+                "name": "hdrQuestion",
+                "text": "質問"
+              }
+            },
+            {
+              "name": "colType",
+              "dataSource": "This.タイプ",
+              "width": 70,
+              "minWidth": 60,
+              "truncateMode": "none",
+              "header": {
+                "name": "hdrType",
+                "text": "タイプ"
+              }
+            }
+          ]
+        },
+        "labelQuestion": {
+          "type": "text",
+          "text": "質問",
+          "left": 320,
+          "top": 110,
+          "width": 60,
+          "height": 20,
+          "verticalAlign": "middle"
+        },
+        "inputQuestion": {
+          "type": "input",
+          "dataSource": "Form.qText",
+          "dataSourceTypeHint": "text",
+          "left": 320,
+          "top": 134,
+          "width": 280,
+          "height": 24
+        },
+        "labelType": {
+          "type": "text",
+          "text": "タイプ",
+          "left": 320,
+          "top": 170,
+          "width": 60,
+          "height": 20,
+          "verticalAlign": "middle"
+        },
+        "dropType": {
+          "type": "dropdown",
+          "dataSource": "Form.qType",
+          "dataSourceTypeHint": "object",
+          "left": 390,
+          "top": 168,
+          "width": 120,
+          "height": 24
+        },
+        "labelChoices": {
+          "type": "text",
+          "text": "選択項目",
+          "left": 320,
+          "top": 206,
+          "width": 100,
+          "height": 20,
+          "verticalAlign": "middle"
+        },
+        "choicesList": {
+          "type": "listbox",
+          "listboxType": "collection",
+          "dataSource": "Form.choices",
+          "currentItemSource": "Form.selectedChoice",
+          "left": 320,
+          "top": 230,
+          "width": 280,
+          "height": 180,
+          "rowHeight": "26px",
+          "verticalAlign": "middle",
+          "resizingMode": "legacy",
+          "columns": [
+            {
+              "name": "colItem",
+              "dataSource": "This.項目名",
+              "width": 260,
+              "minWidth": 150,
+              "truncateMode": "none",
+              "header": {
+                "name": "hdrItem",
+                "text": "項目名"
+              }
+            }
+          ]
+        },
+        "inputChoice": {
+          "type": "input",
+          "dataSource": "Form.newChoice",
+          "dataSourceTypeHint": "text",
+          "left": 320,
+          "top": 420,
+          "width": 196,
+          "height": 24
+        },
+        "btnAddChoice": {
+          "type": "button",
+          "text": "追加",
+          "left": 524,
+          "top": 420,
+          "width": 76,
+          "height": 24,
+          "method": "ObjectMethods/btnAddChoice.4dm",
+          "events": [
+            "onClick"
+          ]
+        },
+        "btnDeleteChoice": {
+          "type": "button",
+          "text": "選択項目を削除",
+          "left": 320,
+          "top": 452,
+          "width": 140,
+          "height": 24,
+          "method": "ObjectMethods/btnDeleteChoice.4dm",
+          "events": [
+            "onClick"
+          ]
+        },
+        "btnAddQuestion": {
+          "type": "button",
+          "text": "質問を追加",
+          "left": 20,
+          "top": 500,
+          "width": 110,
+          "height": 28,
+          "method": "ObjectMethods/btnAddQuestion.4dm",
+          "events": [
+            "onClick"
+          ]
+        },
+        "btnDeleteQuestion": {
+          "type": "button",
+          "text": "質問を削除",
+          "left": 140,
+          "top": 500,
+          "width": 110,
+          "height": 28,
+          "method": "ObjectMethods/btnDeleteQuestion.4dm",
+          "events": [
+            "onClick"
+          ]
+        },
+        "btnSave": {
+          "type": "button",
+          "text": "保存",
+          "left": 440,
+          "top": 500,
+          "width": 80,
+          "height": 28,
+          "action": "accept",
+          "method": "ObjectMethods/btnSave.4dm",
+          "events": [
+            "onClick"
+          ]
+        },
+        "btnCancel": {
+          "type": "button",
+          "text": "キャンセル",
+          "left": 530,
+          "top": 500,
+          "width": 80,
+          "height": 28,
+          "action": "cancel"
+        }
+      }
+    }
+  ]
 }
